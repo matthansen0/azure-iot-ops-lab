@@ -230,7 +230,16 @@ esac
 EOF
 cat > "$work/bin/kubectl" <<'EOF'
 #!/usr/bin/env bash
-printf 'NAME STATUS\nnode Ready\n'
+set -euo pipefail
+if [[ "$*" != 'wait --for=condition=Ready node --all --timeout=5m --request-timeout=30s' ]]; then
+  echo "Unexpected kubectl readiness command: $*" >&2
+  exit 2
+fi
+if [[ "${TEST_NODE_NOT_READY:-}" == yes ]]; then
+  echo 'error: timed out waiting for the condition on nodes/test-node' >&2
+  exit 1
+fi
+echo 'node/test-node condition met'
 EOF
 cat > "$work/bin/systemctl" <<'EOF'
 #!/usr/bin/env bash
@@ -239,8 +248,11 @@ EOF
 chmod +x "$work/bin/az" "$work/bin/kubectl" "$work/bin/systemctl"
 export TEST_AZ_COMMANDS="$work/az-commands.txt"
 export TEST_SYSTEMCTL_COMMANDS="$work/systemctl-commands.txt"
-PATH="$work/bin:$PATH" CLUSTER_NAME=test-cluster LOCATION=eastus OPS_RG=test-rg \
-  bash -euo pipefail -c 'log() { :; }; source "$1"' _ "$work/arc.sh"
+run_arc() {
+  PATH="$work/bin:$PATH" CLUSTER_NAME=test-cluster LOCATION=eastus OPS_RG=test-rg \
+    timeout 15s bash -euo pipefail -c 'log() { :; }; source "$1"' _ "$work/arc.sh"
+}
+run_arc > "$work/arc.log"
 grep -Eq 'connectedk8s connect .*--enable-oidc-issuer --enable-workload-identity' "$TEST_AZ_COMMANDS" ||
   fail "Arc connection must enable workload identity and its issuer."
 grep -Fq 'service-account-issuer=https://issuer.example.test/cluster/' "$work/k3s-config/aio-workload-identity.yaml" ||
@@ -249,12 +261,17 @@ grep -Fxq 'restart k3s' "$TEST_SYSTEMCTL_COMMANDS" ||
   fail "K3s must restart after workload identity configuration."
 
 rm -f -- "$work/k3s-config/aio-workload-identity.yaml" "$TEST_SYSTEMCTL_COMMANDS"
-if PATH="$work/bin:$PATH" CLUSTER_NAME=test-cluster LOCATION=eastus OPS_RG=test-rg TEST_ISSUER=invalid \
-  bash -euo pipefail -c 'log() { :; }; source "$1"' _ "$work/arc.sh" > "$work/arc-error.log" 2>&1; then
+if TEST_ISSUER=invalid run_arc > "$work/arc-error.log" 2>&1; then
   fail "An invalid Arc issuer must stop the installation."
 fi
 [[ ! -e "$work/k3s-config/aio-workload-identity.yaml" && ! -e "$TEST_SYSTEMCTL_COMMANDS" ]] ||
   fail "An invalid issuer must not configure or restart K3s."
+
+if TEST_NODE_NOT_READY=yes run_arc > "$work/k3s-timeout.log" 2>&1; then
+  fail "A node that does not become Ready must stop the installation."
+fi
+grep -Fq 'ERROR: Could not confirm K3s node readiness after restart.' "$work/k3s-timeout.log" ||
+  fail "The K3s readiness failure must report why setup stopped."
 
 awk '
   /^# Create AIO instance$/ { capture = 1 }

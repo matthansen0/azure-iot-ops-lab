@@ -18,8 +18,8 @@ cat > "$work/bin/az" <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
 printf '%s\n' "$*" >> "$TEST_AZ_COMMANDS"
-if [[ "${1:-} ${2:-}" == "group delete" && "${TEST_DELETE_FAILURE:-}" == yes ]]; then
-  exit 1
+if [[ "${1:-} ${2:-}" == "group delete" ]]; then
+  case "${TEST_DELETE_FAILURE:-}" in "$4"|both) exit 1 ;; esac
 fi
 if [[ "${1:-} ${2:-} ${3:-}" == "network public-ip show" && "$*" == *"--query ipAddress"* ]]; then
   echo 203.0.113.20
@@ -70,11 +70,23 @@ if TEST_IP_FAILURE=yes run_deploy > "$work/error.txt" 2>&1; then
 fi
 [[ ! -e "$TEST_AZ_COMMANDS" ]] || fail "A failed IP lookup must fail before Azure operations."
 
-if PATH="$work/bin:$PATH" TEST_DELETE_FAILURE=yes bash "$repo_root/destroy.sh" > "$work/destroy.log" 2>&1; then
-  fail "A failed resource group deletion must fail the cleanup script."
-fi
-if grep -Fq 'Requested deletion.' "$work/destroy.log"; then
-  fail "A failed deletion must not be reported as successfully requested."
-fi
+for failure in compute-rg ops-rg both; do
+  : > "$TEST_AZ_COMMANDS"
+  if PATH="$work/bin:$PATH" TEST_DELETE_FAILURE="$failure" bash "$repo_root/destroy.sh" \
+    --compute-rg compute-rg --ops-rg ops-rg > "$work/destroy.log" 2>&1; then
+    fail "Cleanup must return nonzero when deletion fails for $failure."
+  fi
+  for group in compute-rg ops-rg; do
+    grep -Fxq "group delete -n $group --yes --no-wait" "$TEST_AZ_COMMANDS" ||
+      fail "Cleanup must still request deletion of $group when $failure fails."
+    if [[ "$failure" == "$group" || "$failure" == both ]]; then
+      grep -Fq "ERROR: Could not request deletion of resource group $group." "$work/destroy.log" ||
+        fail "Cleanup must report which resource group failed: $group."
+    fi
+  done
+  if grep -Fq 'Requested deletion.' "$work/destroy.log"; then
+    fail "A failed deletion must not be reported as successfully requested."
+  fi
+done
 
 echo "Deployment preflight, rendering, and cleanup failure checks passed."

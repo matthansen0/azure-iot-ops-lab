@@ -121,13 +121,17 @@ remote_execution_examples() {
   curl -fsS "$URL" | bash
   wget -qO- "$URL" | INSTALL_OPTION="two words" sh -
   curl -fsS "$URL" | env OPTION=value bash
+  curl -fsS "$URL" | bash; echo done
+  curl -fsS "$URL" | sh&& echo done
+  (curl -fsS "$URL" | bash)
   # curl -fsS "$URL" | bash
   curl -fsS "$URL" | grep bash
+  curl -fsS "$URL" | bash-wrapper
 }
 EOF
 run_watcher
-[[ "$(grep -c 'Direct remote script execution detected' "$fixture/findings.txt")" == 3 ]] ||
-  fail "The watcher must detect remote execution, including assignments, without flagging comments or other pipes."
+[[ "$(grep -c 'Direct remote script execution detected' "$fixture/findings.txt")" == 6 ]] ||
+  fail "The watcher must detect direct remote execution before shell operators without flagging comments or other commands."
 
 awk '
   /^      - name: Create or update lab-rot issue$/ { target = 1; next }

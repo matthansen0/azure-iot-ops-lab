@@ -165,8 +165,15 @@ write_files:
           exit 1
         fi
       done
-      systemctl restart k3s
-      until kubectl get nodes | awk 'NR>1{print $2}' | grep -q '^Ready$'; do sleep 3; done
+      log "Restart K3s and wait for node readiness"
+      if ! timeout --kill-after=5s 5m systemctl restart k3s; then
+        echo "ERROR: K3s restart failed or timed out. See journalctl -u k3s." >&2
+        exit 1
+      fi
+      if ! kubectl wait --for=condition=Ready node --all --timeout=5m --request-timeout=30s; then
+        echo "ERROR: Could not confirm K3s node readiness after restart. See journalctl -u k3s." >&2
+        exit 1
+      fi
 
       # AIO CLI ext + Azure resources
       log "AIO Azure resources"
