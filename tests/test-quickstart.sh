@@ -85,7 +85,7 @@ bicep_url="$(grep -oE 'https://raw\.githubusercontent\.com/Azure-Samples/explore
   fail "The quickstart Bicep must use an immutable sample revision."
 helm_url="$(grep -oE 'https://raw\.githubusercontent\.com/helm/helm/[0-9a-f]{40}/scripts/get-helm-3' "$template")" ||
   fail "The Helm installer must use an immutable revision."
-helm_checksum="$(grep 'sha256sum --check' "$work/install.sh" | grep -oE '[0-9a-f]{64}')" ||
+helm_checksum="$(grep -F '"$HELM_INSTALLER" | sha256sum --check' "$work/install.sh" | grep -oE '[0-9a-f]{64}')" ||
   fail "The Helm installer must have a pinned checksum."
 [[ "$(cut -d/ -f6 <<< "$manifest_url")" == "$(cut -d/ -f6 <<< "$bicep_url")" ]] ||
   fail "The sample manifest and Bicep must use the same revision."
@@ -210,5 +210,100 @@ if run_quickstart > "$work/bicep-download.log" 2>&1; then
 fi
 [[ -e "$TEST_APPLIED_MANIFEST" && ! -e "$TEST_DEPLOY_ARGS" ]] ||
   fail "A failed Bicep download must not create the deployment."
+
+awk '
+  /^# Arc connect \+ features$/ { capture = 1 }
+  /^# AIO CLI ext \+ Azure resources$/ { exit }
+  capture { print; found = 1 }
+  END { if (!found) exit 1 }
+' "$work/install.sh" | sed "s|/etc/rancher/k3s/config.yaml.d|$work/k3s-config|g" > "$work/arc.sh"
+
+cat > "$work/bin/az" <<'EOF'
+#!/usr/bin/env bash
+set -euo pipefail
+printf '%s\n' "$*" >> "$TEST_AZ_COMMANDS"
+case "${1:-}:${2:-}:${3:-}" in
+  connectedk8s:show:*) printf '%s\n' "${TEST_ISSUER:-https://issuer.example.test/cluster/}" ;;
+  ad:sp:show) echo test-object-id ;;
+  iot:ops:show) exit 3 ;;
+esac
+EOF
+cat > "$work/bin/kubectl" <<'EOF'
+#!/usr/bin/env bash
+printf 'NAME STATUS\nnode Ready\n'
+EOF
+cat > "$work/bin/systemctl" <<'EOF'
+#!/usr/bin/env bash
+printf '%s\n' "$*" >> "$TEST_SYSTEMCTL_COMMANDS"
+EOF
+chmod +x "$work/bin/az" "$work/bin/kubectl" "$work/bin/systemctl"
+export TEST_AZ_COMMANDS="$work/az-commands.txt"
+export TEST_SYSTEMCTL_COMMANDS="$work/systemctl-commands.txt"
+PATH="$work/bin:$PATH" CLUSTER_NAME=test-cluster LOCATION=eastus OPS_RG=test-rg \
+  bash -euo pipefail -c 'log() { :; }; source "$1"' _ "$work/arc.sh"
+grep -Eq 'connectedk8s connect .*--enable-oidc-issuer --enable-workload-identity' "$TEST_AZ_COMMANDS" ||
+  fail "Arc connection must enable workload identity and its issuer."
+grep -Fq 'service-account-issuer=https://issuer.example.test/cluster/' "$work/k3s-config/aio-workload-identity.yaml" ||
+  fail "K3s must use the Arc issuer."
+grep -Fxq 'restart k3s' "$TEST_SYSTEMCTL_COMMANDS" ||
+  fail "K3s must restart after workload identity configuration."
+
+rm -f -- "$work/k3s-config/aio-workload-identity.yaml" "$TEST_SYSTEMCTL_COMMANDS"
+if PATH="$work/bin:$PATH" CLUSTER_NAME=test-cluster LOCATION=eastus OPS_RG=test-rg TEST_ISSUER=invalid \
+  bash -euo pipefail -c 'log() { :; }; source "$1"' _ "$work/arc.sh" > "$work/arc-error.log" 2>&1; then
+  fail "An invalid Arc issuer must stop the installation."
+fi
+[[ ! -e "$work/k3s-config/aio-workload-identity.yaml" && ! -e "$TEST_SYSTEMCTL_COMMANDS" ]] ||
+  fail "An invalid issuer must not configure or restart K3s."
+
+awk '
+  /^# Create AIO instance$/ { capture = 1 }
+  /^# Simulator \+ quickstart Bicep$/ { exit }
+  capture { print; found = 1 }
+  END { if (!found) exit 1 }
+' "$work/install.sh" > "$work/create-instance.sh"
+PATH="$work/bin:$PATH" CLUSTER_NAME=test-cluster OPS_RG=test-rg SR_ID=test-sr NS_ID=test-ns \
+  bash -euo pipefail -c 'log() { :; }; source "$1"' _ "$work/create-instance.sh"
+grep -Eq 'iot ops create .*--feature opcua.mode=Stable' "$TEST_AZ_COMMANDS" ||
+  fail "The sample deployment must enable the OPC UA connector."
+
+awk '
+  /^# Wait for the Arc API to report/ { capture = 1 }
+  /^# Initialize AIO/ { exit }
+  capture { print; found = 1 }
+  END { if (!found) exit 1 }
+' "$work/install.sh" > "$work/arc-readiness.sh"
+cat > "$work/bin/az" <<'EOF'
+#!/usr/bin/env bash
+set -euo pipefail
+count=0
+[[ ! -f "$TEST_ARC_COUNT" ]] || count=$(<"$TEST_ARC_COUNT")
+count=$((count + 1))
+printf '%s\n' "$count" > "$TEST_ARC_COUNT"
+sed -n "${count}p" "$TEST_ARC_STATUSES"
+EOF
+cat > "$work/bin/sleep" <<'EOF'
+#!/usr/bin/env bash
+:
+EOF
+chmod +x "$work/bin/az" "$work/bin/sleep"
+export TEST_ARC_COUNT="$work/arc-count.txt"
+export TEST_ARC_STATUSES="$work/arc-statuses.txt"
+printf '\nDisconnected\nConnected\n' > "$TEST_ARC_STATUSES"
+PATH="$work/bin:$PATH" CLUSTER_NAME=test-cluster OPS_RG=test-rg \
+  bash -euo pipefail -c 'log() { :; }; source "$1"' _ "$work/arc-readiness.sh" > "$work/arc-ready.log"
+[[ "$(<"$TEST_ARC_COUNT")" == 3 ]] ||
+  fail "Arc readiness must wait through missing and disconnected statuses."
+
+rm -f -- "$TEST_ARC_COUNT"
+printf 'Disconnected\n' > "$TEST_ARC_STATUSES"
+if PATH="$work/bin:$PATH" CLUSTER_NAME=test-cluster OPS_RG=test-rg \
+  bash -euo pipefail -c 'log() { :; }; source "$1"' _ "$work/arc-readiness.sh" > "$work/arc-timeout.log" 2>&1; then
+  fail "Arc readiness must fail when a connected status never arrives."
+fi
+[[ "$(<"$TEST_ARC_COUNT")" == 30 ]] ||
+  fail "Arc readiness must use a bounded number of attempts."
+grep -Fq 'ERROR: Arc did not report Connected' "$work/arc-timeout.log" ||
+  fail "Arc readiness timeout must report the cause."
 
 echo "Quickstart contract and failure-path checks passed."

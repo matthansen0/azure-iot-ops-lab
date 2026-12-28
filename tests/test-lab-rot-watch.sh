@@ -114,4 +114,43 @@ fi
 [[ ! -e "$work/invalid-render.yaml" ]] ||
   fail "A failed simulator render must not produce an output manifest."
 
+cp "$repo_root/vm/cloud-init-aio.tmpl.yaml" "$fixture/vm/cloud-init-aio.tmpl.yaml"
+cat >> "$fixture/deploy.sh" <<'EOF'
+
+remote_execution_examples() {
+  curl -fsS "$URL" | bash
+  wget -qO- "$URL" | INSTALL_OPTION="two words" sh -
+  curl -fsS "$URL" | env OPTION=value bash
+  # curl -fsS "$URL" | bash
+  curl -fsS "$URL" | grep bash
+}
+EOF
+run_watcher
+[[ "$(grep -c 'Direct remote script execution detected' "$fixture/findings.txt")" == 3 ]] ||
+  fail "The watcher must detect remote execution, including assignments, without flagging comments or other pipes."
+
+awk '
+  /^      - name: Create or update lab-rot issue$/ { target = 1; next }
+  target && /^        run: \|$/ { capture = 1; next }
+  capture && /^      - name:/ { exit }
+  capture { sub(/^          /, ""); print; found = 1 }
+  END { if (!found) exit 1 }
+' "$repo_root/.github/workflows/lab-rot-watch.yml" > "$work/issue.sh"
+mkdir "$work/bin"
+cat > "$work/bin/gh" <<'EOF'
+#!/usr/bin/env bash
+set -euo pipefail
+case "$1 $2" in
+  'label create') : ;;
+  'issue list') echo 17 ;;
+  'issue view') printf '<!-- lab-rot-fingerprint: %s -->\n' "$FINGERPRINT" ;;
+  'issue comment') printf '%s\n' "$*" > "$TEST_GH_COMMENT" ;;
+  *) exit 1 ;;
+esac
+EOF
+chmod +x "$work/bin/gh"
+PATH="$work/bin:$PATH" FINGERPRINT=test-fingerprint TEST_GH_COMMENT="$work/comment.txt" bash "$work/issue.sh"
+grep -Fq 'unchanged findings fingerprint test-fingerprint.' "$work/comment.txt" ||
+  fail "A repeated finding comment must include its fingerprint."
+
 echo "Lab-rot watcher checks passed."

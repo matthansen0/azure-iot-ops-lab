@@ -12,6 +12,6 @@ while [[ $# -gt 0 ]]; do
 done
 
 echo "==> Deleting resource groups (this removes AIO + VM infra)"
-az group delete -n "$COMPUTE_RG" --yes --no-wait || true
-az group delete -n "$OPS_RG" --yes --no-wait || true
+az group delete -n "$COMPUTE_RG" --yes --no-wait
+az group delete -n "$OPS_RG" --yes --no-wait
 echo "Requested deletion. You can watch with: az group show -n $COMPUTE_RG; az group show -n $OPS_RG"

@@ -7,11 +7,7 @@ LOCATION="eastus2"
 COMPUTE_RG="rg-aioCompute"
 OPS_RG="rg-aioOps"
 VM_NAME="aio24"
-VNET_NAME="${VM_NAME}-vnet"
 SUBNET_NAME="subnet"
-NSG_NAME="${VM_NAME}-nsg"
-NIC_NAME="${VM_NAME}-nic"
-PIP_NAME="${VM_NAME}-pip"
 VM_SIZE="Standard_D4s_v5"
 IMAGE_URN="Ubuntu2404" 
 ADMIN_USERNAME="azureuser"
@@ -71,6 +67,28 @@ done
 
 [[ -z "$SUBSCRIPTION" || -z "$LOCATION" || -z "$STORAGE_ACCOUNT" ]] && usage
 
+VNET_NAME="${VM_NAME}-vnet"
+NSG_NAME="${VM_NAME}-nsg"
+NIC_NAME="${VM_NAME}-nic"
+PIP_NAME="${VM_NAME}-pip"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+
+# Determine the SSH source before creating any resources.
+if ! MYIP=$(curl --ipv4 --fail --silent --show-error --retry 3 --connect-timeout 10 --max-time 30 https://ifconfig.me); then
+  echo "ERROR: Could not determine your public IPv4 address for SSH." >&2
+  exit 1
+fi
+if [[ ! "$MYIP" =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ ]]; then
+  echo "ERROR: Public IP lookup returned an invalid IPv4 address." >&2
+  exit 1
+fi
+IFS=. read -r -a IP_OCTETS <<< "$MYIP"
+for octet in "${IP_OCTETS[@]}"; do
+  if (( 10#$octet > 255 )); then
+    echo "ERROR: Public IP lookup returned an invalid IPv4 address." >&2
+    exit 1
+  fi
+done
 
 # Preemptive Azure login check
 if ! az account show &>/dev/null; then
@@ -156,7 +174,6 @@ for i in {1..10}; do
 done
 
 # Restrict SSH to current IP
-MYIP=$(curl -s https://ifconfig.me || echo "0.0.0.0")
 az network nsg rule create -g "$COMPUTE_RG" --nsg-name "$NSG_NAME" -n allow_ssh_from_me \
   --priority 1000 --access Allow --protocol Tcp --direction Inbound \
   --source-address-prefixes "${MYIP}/32" --source-port-ranges '*' \
@@ -190,6 +207,7 @@ done
 
 echo "==> Prepare cloud-init from template"
 TMP_CI="$(mktemp)"
+trap 'rm -f -- "$TMP_CI"' EXIT
 sed -e "s|@@SUBSCRIPTION@@|$SUBSCRIPTION|g" \
     -e "s|@@LOCATION@@|$LOCATION|g" \
     -e "s|@@OPS_RG@@|$OPS_RG|g" \
@@ -198,7 +216,7 @@ sed -e "s|@@SUBSCRIPTION@@|$SUBSCRIPTION|g" \
     -e "s|@@SCHEMA_REGISTRY@@|$SCHEMA_REGISTRY|g" \
     -e "s|@@SCHEMA_NAMESPACE@@|$SCHEMA_NAMESPACE|g" \
     -e "s|@@AIO_NAMESPACE_NAME@@|$AIO_NAMESPACE_NAME|g" \
-    vm/cloud-init-aio.tmpl.yaml > "$TMP_CI"
+    "$SCRIPT_DIR/vm/cloud-init-aio.tmpl.yaml" > "$TMP_CI"
 
 echo "==> Create VM (Ubuntu 24.04 LTS)"
 az vm create \
@@ -210,8 +228,13 @@ az vm create \
   --admin-username "$ADMIN_USERNAME" \
   --ssh-key-values "$SSH_PUBLIC_KEY" \
   --custom-data "$TMP_CI" \
-  --public-ip-sku Standard \
-  -o jsonc | jq '{name: .name, publicIp: .publicIpAddress, fqdns: .fqdns}'
+  -o none
+
+PUBLIC_IP=$(az network public-ip show -g "$COMPUTE_RG" -n "$PIP_NAME" --query ipAddress -o tsv)
+if [[ -z "$PUBLIC_IP" || "$PUBLIC_IP" == "None" ]]; then
+  echo "ERROR: VM created, but its public IP address could not be retrieved." >&2
+  exit 1
+fi
 
 echo "==> Enable managed boot diagnostics on VM (post-create)"
 az vm boot-diagnostics enable --resource-group "$COMPUTE_RG" --name "$VM_NAME" -o none
@@ -221,6 +244,6 @@ az vm boot-diagnostics enable --resource-group "$COMPUTE_RG" --name "$VM_NAME" -
 
 
 echo "==> VM created. The AIO installer starts automatically; complete its device-code sign-in."
-echo "Via SSH: ssh -i <PRIVATE_KEY> $ADMIN_USERNAME@<VM_PUBLIC_IP>"
+echo "Via SSH: ssh -i <PRIVATE_KEY> $ADMIN_USERNAME@$PUBLIC_IP"
 echo "Then follow the installer log: sudo tail -f /var/log/aio-install.log"
 echo "or use Serial Console: az serial-console connect -g $COMPUTE_RG -n $VM_NAME"

@@ -36,13 +36,18 @@ az login
 
 Choose a region supported by Azure IoT Operations, such as `eastus2`, and ensure the selected VM size is available in that region and subscription.
 
+- Use a new, dedicated pair of resource groups. Deployment creates Azure resources and incurs charges for the VM, storage, Event Hubs, public IP, and Azure IoT Operations; review [pricing](https://azure.microsoft.com/pricing/) before starting.
+- You need permissions to create resources, register providers, and create role assignments. See the [deployment permissions](https://learn.microsoft.com/azure/iot-operations/deploy-iot-ops/overview-deploy#required-permissions).
+- Run from a Bash environment with Azure CLI, `curl`, `ssh-keygen`, and standard Unix utilities. The deployment machine and the VM each require an Azure sign-in. Device-code sign-in must be allowed by your organization's policies.
+
 ---
 
 ## 🔒 Lab Security notes
 
-- This lab uses your own Azure user credentials for all operations.
-- SSH access to the VM is opened via a Network Security Group (NSG) rule.
+- This is a test deployment, not a production-hardened environment. The VM installer signs in using your Azure user credentials.
+- SSH access is restricted by an NSG rule to the public IPv4 address detected on the deployment machine. If deploying from Cloud Shell, that address may differ from your own machine's address.
 - A local SSH key pair is generated on your local machine for authentication.
+- Arc agent automatic upgrades are disabled; maintain and upgrade the agents for a long-running lab.
 
 ## 🧪 Quick start
 
@@ -79,13 +84,24 @@ sudo tail -f /var/log/aio-install.log
 
 Cloud-init starts the installer automatically. Follow the log and complete the Azure device-code sign-in when prompted; the installer takes approximately 30–45 minutes. Do not start a second copy of the installer while cloud-init is running.
 
+If SSH is unavailable, read the log through the Azure VM agent instead:
+
+```bash
+az vm run-command invoke -g rg-aioCompute -n aio24 --command-id RunShellScript \
+  --scripts 'tail -40 /var/log/aio-install.log' --query 'value[].message' -o tsv
+```
+
+Use the resource group and VM name from your deployment. The log can contain sign-in information; don't share it publicly.
+
 ![Install Script](media/install-script.png)
 
 ### Dependency versions
 
-The install script pins the Azure CLI extensions, Helm installer and version, upstream AIO quickstart files, and simulator image. Update these together and validate the full lab before changing the pins. The existing Ubuntu utilities intentionally follow the configured package repositories so they can receive security updates; the lab-rot watcher allows those packages but flags new unpinned packages. The Azure CLI and K3s bootstrap installers also follow their upstream releases.
+The install script pins the Azure CLI package, K3s installer and release, Azure CLI extensions, Helm installer and version, upstream AIO quickstart files, and simulator image. It verifies the Microsoft package-signing key and installer checksums, and APT verifies signed repository metadata. Update the pins and their checksums together, check package availability, and validate a clean deployment after changes. Pinned versions do not receive automatic security updates; maintain them for long-running labs. The existing Ubuntu utilities intentionally follow the configured package repositories so they can receive security updates; the lab-rot watcher allows those packages but flags new unpinned packages.
 
-Run `bash tests/test-quickstart.sh` and `bash tests/test-lab-rot-watch.sh` to check shell syntax, the pinned upstream template contract, simulator failure handling, and lab-rot detection without deploying Azure resources. The tests download the pinned quickstart files. Lab Rot Watch reports quickstart check failures separately from its rendered simulator image check.
+Run `bash tests/test-deploy.sh`, `bash tests/test-bootstrap.sh`, `bash tests/test-quickstart.sh`, and `bash tests/test-lab-rot-watch.sh` to check deployment preflight, bootstrap pins and failures, shell syntax, workload identity configuration, Arc readiness, the pinned upstream template contract, simulator failure handling, and lab-rot detection without deploying Azure resources. The tests download pinned upstream artifacts. Lab Rot Watch reports quickstart check failures separately from its rendered simulator image check.
+
+The VM hosts K3s and the Azure IoT Operations components; a development container would only standardize the local Bash and CLI tooling, not reproduce or validate the VM deployment. Cloud Shell or a local Bash environment is sufficient for these scripts.
 
 ### Verify (optional)
 
@@ -112,6 +128,8 @@ az iot ops list -g rg-aioOps -o table
 ---
 
 ## 🗑️ Clean up
+
+These commands delete **all resources** in both resource groups. Use only dedicated lab groups and confirm the selected subscription before running them.
 
 ```bash
 ./destroy.sh --compute-rg "rg-aioCompute" --ops-rg "rg-aioOps"

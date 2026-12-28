@@ -21,7 +21,7 @@ write_files:
       set -euo pipefail
       cleanup() {
         local exit_code=$? file
-        for file in "${HELM_INSTALLER:-}" "${OPC_MANIFEST:-}" "${QUICKSTART_BICEP:-}"; do
+        for file in "${AZURE_KEY:-}" "${K3S_INSTALLER:-}" "${HELM_INSTALLER:-}" "${OPC_MANIFEST:-}" "${QUICKSTART_BICEP:-}"; do
           if [[ -n "$file" ]]; then rm -f -- "$file"; fi
         done
         if [[ $exit_code -ne 0 ]]; then
@@ -52,9 +52,20 @@ write_files:
 
       # Azure CLI
       log "Install Azure CLI"
-      if ! command -v az >/dev/null 2>&1; then
-        curl -sL https://aka.ms/InstallAzureCLIDeb | bash
+      AZURE_KEY="$(mktemp)"
+      curl --fail --location --silent --show-error --retry 3 --connect-timeout 10 --max-time 120 \
+        https://packages.microsoft.com/keys/microsoft.asc --output "$AZURE_KEY"
+      if ! printf '%s  %s\n' '2fa9c05d591a1582a9aba276272478c262e95ad00acf60eaee1644d93941e3c6' "$AZURE_KEY" | sha256sum --check --status; then
+        echo "ERROR: Microsoft package signing key checksum verification failed." >&2
+        exit 1
       fi
+      mkdir -p /etc/apt/keyrings
+      gpg --dearmor < "$AZURE_KEY" > /etc/apt/keyrings/microsoft.gpg
+      chmod 644 /etc/apt/keyrings/microsoft.gpg
+      printf 'Types: deb\nURIs: https://packages.microsoft.com/repos/azure-cli/\nSuites: noble\nComponents: main\nArchitectures: %s\nSigned-By: /etc/apt/keyrings/microsoft.gpg\n' \
+        "$(dpkg --print-architecture)" > /etc/apt/sources.list.d/azure-cli.sources
+      apt-get update -y
+      apt-get install -y azure-cli=2.94.1-1~noble
       az config set extension.use_dynamic_install=no
 
       log "Login with your Azure user account (device code)"
@@ -69,7 +80,15 @@ write_files:
       # K3s
       log "Install K3s"
       if [[ ! -f /etc/rancher/k3s/k3s.yaml ]]; then
-        curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="--write-kubeconfig-mode=644" sh -
+        K3S_INSTALLER="$(mktemp)"
+        curl --fail --location --silent --show-error --retry 3 --connect-timeout 10 --max-time 120 \
+          "https://raw.githubusercontent.com/k3s-io/k3s/7543011913203918f19d4049d8cc58ab42d67605/install.sh" \
+          --output "$K3S_INSTALLER"
+        if ! printf '%s  %s\n' 'ed01f89fd977bf20ac1516bbebf8370bf3ddbaa55dac8aba610956a4c78cc00b' "$K3S_INSTALLER" | sha256sum --check --status; then
+          echo "ERROR: K3s installer checksum verification failed." >&2
+          exit 1
+        fi
+        INSTALL_K3S_VERSION="v1.37.4+k3s1" INSTALL_K3S_EXEC="--write-kubeconfig-mode=644" sh "$K3S_INSTALLER"
       fi
       export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
       until kubectl get nodes | awk 'NR>1{print $2}' | grep -q Ready; do sleep 3; done
@@ -105,9 +124,19 @@ write_files:
       az extension add --name connectedk8s --version 1.11.6 --upgrade -y
       az extension add --name k8s-extension --version 1.9.5 --upgrade -y
       az extension add --name k8s-configuration --version 2.3.0 --upgrade -y
-      az connectedk8s connect --name "$CLUSTER_NAME" --location "$LOCATION" --resource-group "$OPS_RG"
+      az connectedk8s connect --name "$CLUSTER_NAME" --location "$LOCATION" --resource-group "$OPS_RG" \
+        --enable-oidc-issuer --enable-workload-identity --disable-auto-upgrade
 
-      log "Enable features (retry up to 15 minutes, refresh token every 5 attempts)"
+      ISSUER_URL=$(az connectedk8s show --name "$CLUSTER_NAME" --resource-group "$OPS_RG" --query oidcIssuerProfile.issuerUrl -o tsv)
+      if [[ ! "$ISSUER_URL" =~ ^https://[a-zA-Z0-9._~:/%+-]+$ ]]; then
+        echo "ERROR: Arc did not return a valid OIDC issuer URL." >&2
+        exit 1
+      fi
+      mkdir -p /etc/rancher/k3s/config.yaml.d
+      printf 'kube-apiserver-arg+:\n  - "service-account-issuer=%s"\n  - "service-account-max-token-expiration=24h"\n' \
+        "$ISSUER_URL" > /etc/rancher/k3s/config.yaml.d/aio-workload-identity.yaml
+
+      log "Enable features (retry up to 15 minutes)"
       OBJECT_ID=$(az ad sp show --id bc313c14-388c-4e7d-a58e-70017303ee3b --query id -o tsv)
       MAX_ATTEMPTS=30  # 15 minutes at 30s per attempt
       for i in $(seq 1 $MAX_ATTEMPTS); do
@@ -136,10 +165,12 @@ write_files:
           exit 1
         fi
       done
+      systemctl restart k3s
+      until kubectl get nodes | awk 'NR>1{print $2}' | grep -q '^Ready$'; do sleep 3; done
 
       # AIO CLI ext + Azure resources
       log "AIO Azure resources"
-      az extension add --name azure-iot-ops --version 2.11.2 --upgrade -y
+      az extension add --name azure-iot-ops --version 2.12.0 --upgrade -y
 
       if ! az storage account show -n "$STORAGE_ACCOUNT" -g "$OPS_RG" >/dev/null 2>&1; then
         az storage account create --name "$STORAGE_ACCOUNT" --location "$LOCATION" --resource-group "$OPS_RG" --enable-hierarchical-namespace true -o none
@@ -156,6 +187,23 @@ write_files:
       fi
       NS_ID=$(az iot ops ns show --name "$AIO_NAMESPACE_NAME" -g "$OPS_RG" --query id -o tsv)
 
+      # Wait for the Arc API to report a connected cluster before initialization.
+      log "Wait for Arc connectivity"
+      ARC_STATUS=""
+      for i in {1..30}; do
+        if ARC_STATUS=$(az connectedk8s show --name "$CLUSTER_NAME" --resource-group "$OPS_RG" --query connectivityStatus -o tsv); then
+          if [[ "$ARC_STATUS" == "Connected" ]]; then break; fi
+          echo "Arc connectivity is ${ARC_STATUS:-not reported} (attempt $i/30)."
+        else
+          echo "Could not read Arc connectivity (attempt $i/30)." >&2
+        fi
+        if [[ $i -eq 30 ]]; then
+          echo "ERROR: Arc did not report Connected within 10 minutes." >&2
+          exit 1
+        fi
+        sleep 20
+      done
+
       # Initialize AIO (let it own the foundation)
       log "AIO init"
       az iot ops init --cluster "$CLUSTER_NAME" --resource-group "$OPS_RG"
@@ -168,7 +216,7 @@ write_files:
           --sr-resource-id "$SR_ID" --ns-resource-id "$NS_ID" \
           --broker-frontend-replicas 1 --broker-frontend-workers 1 \
           --broker-backend-part 1 --broker-backend-workers 1 --broker-backend-rf 2 \
-          --broker-mem-profile Low
+          --broker-mem-profile Low --feature opcua.mode=Stable
       fi
 
       # Simulator + quickstart Bicep
