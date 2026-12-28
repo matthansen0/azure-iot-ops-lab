@@ -108,7 +108,8 @@ jobs:
           # ----------------------------------------------------------------------
           # 4) External link rot in learner-facing docs/scripts
           # ----------------------------------------------------------------------
-          mapfile -t urls < <(grep -RhoE 'https://[^"() <>]+' README.md vm/cloud-init-aio.tmpl.yaml | sed 's/[.,;:]$//' | sort -u || true)
+          url_pattern="https://([[:alnum:]]|\\[[[:xdigit:].]*:[[:xdigit:].:]+\\])[^\"'()[:space:]<>\\\\]*"
+          mapfile -t urls < <(grep -hoE "$url_pattern" README.md vm/cloud-init-aio.tmpl.yaml | sed 's/[.,;:]$//' | sort -u || true)
 
           for url in "${urls[@]:-}"; do
             [[ -z "$url" ]] && continue
