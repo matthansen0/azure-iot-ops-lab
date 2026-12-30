@@ -1,0 +1,246 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 611.5" width="1170" height="611.5" role="img" aria-labelledby="diagram-title diagram-description">
+<title id="diagram-title">Azure IoT Operations Lab architecture</title>
+<desc id="diagram-description">An OPC UA simulator feeds Azure IoT Operations in an Azure Arc-enabled K3s cluster. A solid arrow shows the default Azure Event Hubs route. A dashed arrow shows the optional direct route to Microsoft Fabric Eventstream over Kafka/TLS using system-assigned managed identity.</desc>
+<!-- svg-source:excalidraw -->
+<metadata>
+</metadata>
+<defs>
+<symbol id="image-2e6d203a7ed3413833fc09d70d5c6eb66e2f5048">
+<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgZmlsbD0iY3VycmVudENvbG9yIj48cGF0aCBmaWxsPSJ1cmwoI2lkY2RlZTYtYSkiIGQ9Ik04IDhhNSA1IDAgMCAxIDUtNWgyMmE1IDUgMCAwIDEgNSA1djMyYTUgNSAwIDAgMS01IDVIMTNhNSA1IDAgMCAxLTUtNXoiLz48cGF0aCBmaWxsPSJ1cmwoI2lkY2RlZTYtYikiIGZpbGwtb3BhY2l0eT0iLjIiIGQ9Ik04IDhhNSA1IDAgMCAxIDUtNWgyMmE1IDUgMCAwIDEgNSA1djMyYTUgNSAwIDAgMS01IDVIMTNhNSA1IDAgMCAxLTUtNXoiLz48cGF0aCBmaWxsPSJ1cmwoI2lkY2RlZTYtYykiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTM1IDRIMTNhNCA0IDAgMCAwLTQgNHYzMmE0IDQgMCAwIDAgNCA0aDIyYTQgNCAwIDAgMCA0LTRWOGE0IDQgMCAwIDAtNC00TTEzIDNhNSA1IDAgMCAwLTUgNXYzMmE1IDUgMCAwIDAgNSA1aDIyYTUgNSAwIDAgMCA1LTVWOGE1IDUgMCAwIDAtNS01eiIgY2xpcC1ydWxlPSJldmVub2RkIi8+PHBhdGggZmlsbD0idXJsKCNpZGNkZWU2LWQpIiBkPSJNMjAgMjEuMTU2cTAtLjAyLjAwMi0uMDRBOC4yOCA4LjI4IDAgMCAxIDI4LjI4MiAxM0gzMC41YS41LjUgMCAwIDEgMCAxaC0yLjIxOUE3LjI4IDcuMjggMCAwIDAgMjEgMjEuMjgxVjIyYTQgNCAwIDAgMS00IDRoLTIuNWEuNS41IDAgMCAxIDAtMUgxN2EzIDMgMCAwIDAgMy0zeiIvPjxwYXRoIGZpbGw9InVybCgjaWRjZGVlNi1lKSIgZD0iTTIzLjUgMjNhNiA2IDAgMCAxIDYtNmg1YS41LjUgMCAwIDEgMCAxaC01YTUgNSAwIDAgMC01IDV2LjY1NmEuNS41IDAgMCAxLS4wMS4wOTkgNi42IDYuNiAwIDAgMS0uMTk4IDEuMjkgNi41IDYuNSAwIDAgMC0yLjA5NiAzLjM2MUE2LjU4IDYuNTggMCAwIDEgMTcuODkzIDMwSDE0LjVhLjUuNSAwIDAgMSAwLTFoMy4zOTNhNS42MDcgNS42MDcgMCAwIDAgNS42MDctNS42MDd6Ii8+PHBhdGggZmlsbD0idXJsKCNpZGNkZWU2LWYpIiBkPSJNMjIuMzYgMzIuMTM4YTguMyA4LjMgMCAwIDEtMy42OTcuODYySDE3LjVhLjUuNSAwIDAgMCAwIDFoMS4xNjNhOS4zIDkuMyAwIDAgMCA0LjA5OS0uOTQ1IDYuNSA2LjUgMCAwIDEtLjQwMi0uOTE3Ii8+PHBhdGggZmlsbD0idXJsKCNpZGNkZWU2LWcpIiBkPSJNMjguMjA2IDIzLjUwNkEyLjUgMi41IDAgMCAxIDMwLjUgMjJoNGEuNS41IDAgMCAwIDAtMWgtNGEzLjUgMy41IDAgMCAwLTMuMzk2IDIuNjUgNi41IDYuNSAwIDAgMSAxLjEwMi0uMTQ0Ii8+PHBhdGggZmlsbD0idXJsKCNpZGNkZWU2LWgpIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMy44MzcgMjguOTdhMiAyIDAgMCAwIDEuNDQxLTIuNDk1bC0uMTk4LS42ODdhNS4zIDUuMyAwIDAgMSAxLjQ4My0uOTEybC40OTkuNTI1YTIgMiAwIDAgMCAyLjg5OSAwbC40OTMtLjUxOGE1LjMgNS4zIDAgMCAxIDEuNDg0LjkyMWwtLjE4Ni42MzFhMiAyIDAgMCAwIDEuNDUgMi41MWwuNTM5LjEzYTUuNyA1LjcgMCAwIDEgLjAwNiAxLjgwOGwtLjU4NC4xNDRhMiAyIDAgMCAwLTEuNDQgMi40OTZsLjE5Ny42ODZhNS4zIDUuMyAwIDAgMS0xLjQ4My45MTNsLS40OTgtLjUyNWEyIDIgMCAwIDAtMi45IDBsLS40OTIuNTE5YTUuMyA1LjMgMCAwIDEtMS40ODUtLjkyMmwuMTg3LS42MzFhMiAyIDAgMCAwLTEuNDUtMi41MWwtLjU0LS4xM2E1LjcgNS43IDAgMCAxLS4wMDYtMS44MDh6TTI5Ljk1IDMwYzAgLjgyOC0uNjUgMS41LTEuNDUgMS41cy0xLjQ1LS42NzItMS40NS0xLjVjMC0uODMuNjUtMS41IDEuNDUtMS41czEuNDUuNjcgMS40NSAxLjUiIGNsaXAtcnVsZT0iZXZlbm9kZCIvPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iaWRjZGVlNi1hIiB4MT0iMTYuODg5IiB4Mj0iMjMuNzg1IiB5MT0iMyIgeTI9IjQ1LjAzNSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNFQkVCRUIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iaWRjZGVlNi1jIiB4MT0iMTguMzMzIiB4Mj0iMjUuNjYzIiB5MT0iMyIgeTI9IjQ0Ljg4NCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIHN0b3AtY29sb3I9IiNCQkIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4ODgiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iaWRjZGVlNi1kIiB4MT0iMTQiIHgyPSIzNSIgeTE9IjEzIiB5Mj0iMzQiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjRTAzRjhGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjQkQxRTdCIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImlkY2RlZTYtZSIgeDE9IjE0IiB4Mj0iMzUiIHkxPSIxMyIgeTI9IjM0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iI0UwM0Y4RiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0JEMUU3QiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJpZGNkZWU2LWYiIHgxPSIxNCIgeDI9IjM1IiB5MT0iMTMiIHkyPSIzNCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIHN0b3AtY29sb3I9IiNFMDNGOEYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNCRDFFN0IiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iaWRjZGVlNi1nIiB4MT0iMTQiIHgyPSIzNSIgeTE9IjEzIiB5Mj0iMzQiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjRTAzRjhGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjQkQxRTdCIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImlkY2RlZTYtaCIgeDE9IjIzLjE4NSIgeDI9IjMzLjQyNCIgeTE9IjI0Ljg3NiIgeTI9IjM1LjQ5OSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIHN0b3AtY29sb3I9IiNFMDNGOEYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNCRDFFN0IiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iaWRjZGVlNi1iIiBjeD0iMCIgY3k9IjAiIHI9IjEiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMTYuODg5MDggMzMuMjQ5OTEgLTI1LjE3MjE0IDEyLjc4NjAzIDE4LjIyMiAxMy45MzgpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIuMTc3IiBzdG9wLWNvbG9yPSIjZmZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjQjhCOEI4Ii8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PC9zdmc+" preserveAspectRatio="none" width="100%" height="100%">
+</image>
+</symbol>
+<symbol id="image-938a55f166dfdca9b53a06e12611f8ddc1043f2a">
+<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgdmlld0JveD0iMCAwIDE4IDE4Ij48dGl0bGU+SWNvbi1hbmFseXRpY3MtMTQ0PC90aXRsZT48Zz48ZyBpZD0iYTUzYTRkZTgtMzcxYy00OWRhLWE2NjItYzQ2MzEyOTlmYzAzIj48cGF0aCBkPSJNMTAuODMsOC40MmEuMjYuMjYsMCwwLDEtLjI0LjI3SDguNWEuMjYuMjYsMCwwLDEtLjI3LS4yNFY2Ljg5YS4yNi4yNiwwLDAsMSwuMjQtLjI3aDIuMDlhLjI2LjI2LDAsMCwxLC4yNy4yNFY4LjQyWiIgZmlsbD0iIzc2YmMyZCIgLz48cGF0aCBkPSJNMTQuNTQsMTBhLjI2LjI2LDAsMCwxLS4yNC4yN0gxMi4yMWEuMjYuMjYsMCwwLDEtLjI3LS4yNFY4LjQ4YS4yNi4yNiwwLDAsMSwuMjQtLjI3aDIuMDlhLjI2LjI2LDAsMCwxLC4yNy4yNFYxMFoiIGZpbGw9IiM3NmJjMmQiIC8+PHBhdGggZD0iTTEwLjgzLDExLjZhLjI2LjI2LDAsMCwxLS4yNC4yN0g4LjVhLjI2LjI2LDAsMCwxLS4yNy0uMjRWMTAuMDdhLjI2LjI2LDAsMCwxLC4yNC0uMjdoMi4wOWEuMjYuMjYsMCwwLDEsLjI3LjI0VjExLjZaIiBmaWxsPSIjNzZiYzJkIiAvPjxwYXRoIGQ9Ik03LjEyLDYuODRhLjI1LjI1LDAsMCwxLS4yMy4yNkg0Ljc0YS4yNi4yNiwwLDAsMS0uMjctLjIzVjUuMjVBLjI2LjI2LDAsMCwxLDQuNzEsNUg2LjhjLjIyLDAsLjMyLjExLjMyLjI3WiIgZmlsbD0iIzg2ZDYzMyIgLz48cGF0aCBkPSJNNy4xMiwxMGEuMjUuMjUsMCwwLDEtLjIzLjI3SDQuNzRBLjI2LjI2LDAsMCwxLDQuNDcsMTBWOC40MmEuMjYuMjYsMCwwLDEsLjI0LS4yNkg2LjhjLjIyLDAsLjMyLjExLjMyLjI2WiIgZmlsbD0iIzc2YmMyZCIgLz48cGF0aCBkPSJNNy4xMiwxMy4xOWEuMjUuMjUsMCwwLDEtLjIzLjI3SDQuNzRhLjI2LjI2LDAsMCwxLS4yNy0uMjRWMTEuNmEuMjUuMjUsMCwwLDEsLjI0LS4yNkg2LjhjLjIyLDAsLjMyLjEuMzIuMjZaIiBmaWxsPSIjNzZiYzJkIiAvPjxnPjxwYXRoIGQ9Ik0xLjA3LDEuNTFIMi4zNmEwLDAsMCwwLDEsMCwwdjMuNmEuMjkuMjksMCwwLDEtLjI5LjI5SC43OUEuMjkuMjksMCwwLDEsLjUsNS4xMXYtM0EuNTcuNTcsMCwwLDEsMS4wNywxLjUxWiIgZmlsbD0iIzk5OSIgLz48cGF0aCBkPSJNMS4wNywxLjUxSDIuMzZhMCwwLDAsMCwxLDAsMHYzLjZhLjI5LjI5LDAsMCwxLS4yOS4yOUguNzlBLjI5LjI5LDAsMCwxLC41LDUuMTF2LTNBLjU3LjU3LDAsMCwxLDEuMDcsMS41MVoiIGZpbGw9IiM5OTkiIG9wYWNpdHk9IjAuNSIgLz48L2c+PGc+PHBhdGggZD0iTTE1LjY0LDEuNTFoMS4yOWEuNTcuNTcsMCwwLDEsLjU3LjU3djNhLjI5LjI5LDAsMCwxLS4yOS4yOUgxNS45MmEuMjkuMjksMCwwLDEtLjI5LS4yOVYxLjUxQTAsMCwwLDAsMSwxNS42NCwxLjUxWiIgZmlsbD0iIzk5OSIgLz48cGF0aCBkPSJNMTUuNjQsMS41MWgxLjI5YS41Ny41NywwLDAsMSwuNTcuNTd2M2EuMjkuMjksMCwwLDEtLjI5LjI5SDE1LjkyYS4yOS4yOSwwLDAsMS0uMjktLjI5VjEuNTFBMCwwLDAsMCwxLDE1LjY0LDEuNTFaIiBmaWxsPSIjOTk5IiBvcGFjaXR5PSIwLjUiIC8+PC9nPjxwYXRoIGQ9Ik04LjY2LTYuMDhIOS45MWEwLDAsMCwwLDEsMCwwdjE3YTAsMCwwLDAsMSwwLDBIOC42NmEuNTcuNTcsMCwwLDEtLjU3LS41N1YtNS41MkEuNTcuNTcsMCwwLDEsOC42Ni02LjA4WiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTEuNDIgLTYuNTgpIHJvdGF0ZSg5MCkiIGZpbGw9IiM5NDk0OTQiIC8+PGc+PHBhdGggZD0iTS43OSwxMi43NkgyLjA4YS4yOS4yOSwwLDAsMSwuMjkuMjl2My42YTAsMCwwLDAsMSwwLDBIMS4wN2EuNTcuNTcsMCwwLDEtLjU3LS41N1YxM0EuMjkuMjksMCwwLDEsLjc5LDEyLjc2WiIgZmlsbD0iIzk5OSIgLz48cGF0aCBkPSJNLjc5LDEyLjc2SDIuMDhhLjI5LjI5LDAsMCwxLC4yOS4yOXYzLjZhMCwwLDAsMCwxLDAsMEgxLjA3YS41Ny41NywwLDAsMS0uNTctLjU3VjEzQS4yOS4yOSwwLDAsMSwuNzksMTIuNzZaIiBmaWxsPSIjOTk5IiBvcGFjaXR5PSIwLjUiIC8+PC9nPjxnPjxwYXRoIGQ9Ik0xNS45MiwxMi43NmgxLjI5YS4yOS4yOSwwLDAsMSwuMjkuMjl2M2EuNTcuNTcsMCwwLDEtLjU3LjU3SDE1LjY0YTAsMCwwLDAsMSwwLDBWMTNBLjI5LjI5LDAsMCwxLDE1LjkyLDEyLjc2WiIgZmlsbD0iIzk5OSIgLz48cGF0aCBkPSJNMTUuOTIsMTIuNzZoMS4yOWEuMjkuMjksMCwwLDEsLjI5LjI5djNhLjU3LjU3LDAsMCwxLS41Ny41N0gxNS42NGEwLDAsMCwwLDEsMCwwVjEzQS4yOS4yOSwwLDAsMSwxNS45MiwxMi43NloiIGZpbGw9IiM5OTkiIG9wYWNpdHk9IjAuNSIgLz48L2c+PHBhdGggZD0iTTguNjYsNy4yNEg5LjkxYTAsMCwwLDAsMSwwLDB2MTdhMCwwLDAsMCwxLDAsMEg4LjY2YS41Ny41NywwLDAsMS0uNTctLjU3VjcuODFBLjU3LjU3LDAsMCwxLDguNjYsNy4yNFoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02Ljc0IDI0Ljc0KSByb3RhdGUoLTkwKSIgZmlsbD0iIzk0OTQ5NCIgLz48L2c+PC9nPjwvc3ZnPg==" preserveAspectRatio="none" width="100%" height="100%">
+</image>
+</symbol>
+<symbol id="image-bfe2678c9694587ed692b8ea64894879a952185a">
+<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgdmlld0JveD0iMCAwIDE4IDE4Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImI2OWQyMTUwLWI0ZGEtNDYwYi05OWFlLWE5ZjVhOTYxYjMxMyIgeDE9Ii0xMTk0LjMyMSIgeTE9IjkuMTI4IiB4Mj0iLTExOTAuNzU1IiB5Mj0iOS4xMjgiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoLTEsIDAsIDAsIDEsIC0xMTc5Ljg4NywgMCkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzMmJlZGQiIC8+PHN0b3Agb2Zmc2V0PSIwLjk5OCIgc3RvcC1jb2xvcj0iIzljZWJmZiIgc3RvcC1vcGFjaXR5PSIwLjUiIC8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImU2OTBjYzYyLWQxYTItNDMyNS05MGNhLWFjMmZlNTFhNWI1OCIgeDE9IjgwLjM2MyIgeTE9IjkuMTM1IiB4Mj0iODMuOTI5IiB5Mj0iOS4xMzUiIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTc2Ljc5NikiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwMDViYTEiIC8+PHN0b3Agb2Zmc2V0PSIwLjk5OCIgc3RvcC1jb2xvcj0iIzAwNWJhMSIgc3RvcC1vcGFjaXR5PSIwIiAvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJmZjY0OTg2NC02YjRjLTRmYTgtYmNjYS1jMTJiMmI5MTBmM2MiIHgxPSIzLjU1NSIgeTE9IjkuMzI2IiB4Mj0iMTQuNDM0IiB5Mj0iOS4zMjYiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwMDViYTEiIC8+PHN0b3Agb2Zmc2V0PSIwLjk3NCIgc3RvcC1jb2xvcj0iIzMyYmVkZCIgLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBpZD0iYTgyNmMwMTctNWU5ZS00MjA4LTg5N2YtMmFkZTJlYjU4Y2Q2Ij48cG9seWdvbiBwb2ludHM9IjcuMTMyIDQuNDY5IDMuNTY3IDYuNTQyIDAgNC40NjggMy41NjcgMi4zOTUgNy4xMzIgNC40NjkiIGZpbGw9IiM1ZWEwZWYiIC8+PHBvbHlnb24gcG9pbnRzPSI3LjEzMiAxMy43OTQgMy41NjYgMTEuNzM1IDMuNTY2IDE1Ljg2NyA3LjEzMiAxMy43OTQiIGZpbGw9IiMwMDViYTEiIC8+PHBvbHlnb24gcG9pbnRzPSIzLjU2NyA2LjU0MiAzLjU2NiA2LjU0MSAzLjU2NiA2LjU0MiAwIDQuNDY4IDAgMTMuODAxIDMuNTY2IDE1Ljg3NCA3LjEzMiAxMy44MDEgNy4xMzIgMTMuNzk0IDMuNTY2IDE1Ljg2NyAzLjU2NiAxMS43MzUgNy4xMzIgMTMuNzk0IDcuMTMyIDQuNDY5IDMuNTY3IDYuNTQyIiBmaWxsPSIjMDA3OGQ0IiAvPjxwb2x5Z29uIHBvaW50cz0iMTAuODY4IDQuNDY5IDE0LjQzMyA2LjU0MiAxOCA0LjQ2OCAxNC40MzMgMi4zOTUgMTAuODY4IDQuNDY5IiBmaWxsPSIjOWNlYmZmIiAvPjxwb2x5Z29uIHBvaW50cz0iMTAuODY4IDEzLjc5NCAxNC40MzQgMTEuNzM1IDE0LjQzNCAxNS44NjcgMTAuODY4IDEzLjc5NCIgZmlsbD0iIzMyYmVkZCIgLz48cG9seWdvbiBwb2ludHM9IjE0LjQzMyA2LjUzNSAxNC40MzQgNi41MzUgMTQuNDM0IDYuNTM1IDE0LjQzNCAxMS43MjggMTAuODY4IDEzLjc5NCAxMC44NjggNC40NjIgMTQuNDMzIDYuNTM1IiBmaWxsPSJ1cmwoI2I2OWQyMTUwLWI0ZGEtNDYwYi05OWFlLWE5ZjVhOTYxYjMxMykiIC8+PHBvbHlnb24gcG9pbnRzPSIxMC44NjggNC40NjkgMTQuNDMzIDYuNTQyIDE4IDQuNDY4IDE0LjQzMyAyLjM5NSAxMC44NjggNC40NjkiIGZpbGw9IiM5Y2ViZmYiIC8+PHBvbHlnb24gcG9pbnRzPSIxNC40MzMgNi41NDIgMTAuODY4IDQuNDY5IDEwLjg2OCAxMy43OTQgMTQuNDM0IDExLjczNSAxNC40MzQgMTUuODY3IDEwLjg2OCAxMy43OTQgMTAuODY4IDEzLjgwMSAxNC40MzQgMTUuODc0IDE4IDEzLjgwMSAxOCA0LjQ2OCAxOCA0LjQ2OCAxNC40MzMgNi41NDIiIGZpbGw9IiM1MGU2ZmYiIC8+PHBvbHlnb24gcG9pbnRzPSIxMC44NjggMTMuNzk0IDE0LjQzNCAxMS43MzUgMTQuNDM0IDE1Ljg2NyAxMC44NjggMTMuNzk0IiBmaWxsPSIjMzJiZWRkIiAvPjxwb2x5Z29uIHBvaW50cz0iMTQuNDMzIDYuNTM1IDE0LjQzNCA2LjUzNSAxNC40MzQgNi41MzUgMTQuNDM0IDExLjcyOCAxMC44NjggMTMuNzk0IDEwLjg2OCA0LjQ2MiAxNC40MzMgNi41MzUiIGZpbGw9InVybCgjYjY5ZDIxNTAtYjRkYS00NjBiLTk5YWUtYTlmNWE5NjFiMzEzKSIgLz48cG9seWdvbiBwb2ludHM9IjMuNTY3IDYuNTQxIDMuNTY2IDYuNTQxIDMuNTY2IDYuNTQxIDMuNTY2IDExLjczNCA3LjEzMiAxMy44MDEgNy4xMzIgNC40NjkgMy41NjcgNi41NDEiIGZpbGw9InVybCgjZTY5MGNjNjItZDFhMi00MzI1LTkwY2EtYWMyZmU1MWE1YjU4KSIgLz48cGF0aCBkPSJNMTQuNDIzLDEwLjEyNmMtLjYyNCwxLjU1Ni0zLjA2NiwyLjU4NC01LjM0OCwyLjU4NGwtLjA4MSwwLS4wOCwwYy0yLjI4MiwwLTQuNzI0LTEuMDI4LTUuMzQ4LTIuNTg0LDAsMC0uMDI1LTEuNTYxLDAtMS43MTNDNC4wMiwxMC4xNSw2LjQsMTEuNDM1LDguODU5LDExLjQzNWwuMTM1LDAsLjEzNiwwYzIuNDU1LDAsNC44MzktMS4yODUsNS4yOTMtMy4wMjJDMTQuNDQ4LDguNTY1LDE0LjQyMywxMC4xMjYsMTQuNDIzLDEwLjEyNlpNMTMuNCw1Ljk0MkE2LjY1Myw2LjY1MywwLDAsMSw5LjEzLDcuNDE2bC0uMTM2LDAtLjEzNSwwYTYuNjU2LDYuNjU2LDAsMCwxLTQuMjY3LTEuNDdsLS44NTYuNUM0LjU1Myw3LjgwOSw2LjgsOC42OSw4LjkxNCw4LjY5aC4xNjFjMi4xMTUsMCw0LjM2Ni0uODgzLDUuMTgxLTIuMjUxWiIgZmlsbD0idXJsKCNmZjY0OTg2NC02YjRjLTRmYTgtYmNjYS1jMTJiMmI5MTBmM2MpIiAvPjwvZz48L3N2Zz4=" preserveAspectRatio="none" width="100%" height="100%">
+</image>
+</symbol>
+<symbol id="image-39edae6309fa514e1e7c0c0c6917f07474a008f0">
+<image href="data:image/svg+xml;base64,PHN2ZyBpZD0idXVpZC1hM2RiODYxZi0xNGVlLTQ2NDQtYjYzNS0xODU5YjI1NjgwMmIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiB2aWV3Qm94PSIwIDAgMTggMTgiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0idXVpZC01MTY0YWVlOS1mM2MyLTQwY2YtOTNjMS1hYzQxOThiM2E2ZjEiIHgxPSIxMC42MDMiIHkxPSIyLjI0IiB4Mj0iMTAuNjAzIiB5Mj0iMTcuMjE2IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIuMjY4IiBzdG9wLWNvbG9yPSIjMzJiZWRkIiAvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE5OGFiMyIgLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48Zz48cGF0aCBkPSJtMi4zMzQsMTAuODE3di01LjQxMWMwLS4zNzkuMjAyLS43My41MzEtLjkyTDcuNTUyLDEuNzgxYy4zMjktLjE5LjczMy0uMTksMS4wNjIsMGwuNDMxLjI0OUw2LjQ4Mi40NzJjLS4zMjctLjE4OS0uNzMtLjE4OS0xLjA1NywwTC41MjgsMy4xNjVjLS4zMjcuMTg5LS41MjguNTM4LS41MjguOTE1djUuMzg1YzAsLjM3OC4yMDEuNzI3LjUyOC45MTVsMi4yNzEsMS4zMTFjLS4yODktLjE5Ny0uNDY1LS41MjMtLjQ2NS0uODc2WiIgZmlsbD0iIzE5OGFiMyIgc3Ryb2tlLXdpZHRoPSIwIiAvPjxwYXRoIGQ9Im0yLjg2NSwxMS43MzdsMS43NTEsMS4wMTFzLS4wMDItLjAwNS0uMDAzLS4wMDdsLTEuODE0LTEuMDQ4Yy4wMjIuMDE1LjA0My4wMzEuMDY2LjA0NFoiIGZpbGw9IiMzMmJlZGQiIHN0cm9rZS13aWR0aD0iMCIgLz48cGF0aCBkPSJtMTAuMzMxLDIuNzcybC0xLjI4Ny0uNzQzLDEuMjQxLjc1NGMuMDE1LS4wMDQuMDMxLS4wMDguMDQ2LS4wMTFaIiBmaWxsPSIjMzJiZWRkIiBzdHJva2Utd2lkdGg9IjAiIC8+PHBhdGggZD0ibTQuNTIzLDYuODQyYzAtLjQ5Ni4yNjctLjk1OS42OTctMS4yMDdsNC42ODYtMi43MDZjLjEyLS4wNjkuMjQ4LS4xMTYuMzc5LS4xNDZsLTEuMjQxLS43NTQtLjQzMS0uMjQ5Yy0uMzI5LS4xOS0uNzMzLS4xOS0xLjA2MiwwbC00LjY4NiwyLjcwNmMtLjMyOS4xOS0uNTMxLjU0LS41MzEuOTJ2NS40MTFjMCwuMzUzLjE3Ny42NzkuNDY1Ljg3NmwxLjgxNCwxLjA0OGMtLjA1OC0uMTU0LS4wOTEtLjMxOC0uMDkxLS40ODd2LTUuNDExWiIgZmlsbD0iIzMyYmVkZCIgc3Ryb2tlLXdpZHRoPSIwIiAvPjwvZz48cGF0aCBkPSJtMTUuOTg2LDUuNjM1bC00LjY4Ni0yLjcwNmMtLjI5Ni0uMTcxLS42NDEtLjIyMS0uOTY4LS4xNTctLjE0OC4wMjktLjI5Mi4wNzktLjQyNS4xNTdsLTQuNjg2LDIuNzA2Yy0uNDMuMjQ4LS42OTcuNzExLS42OTcsMS4yMDd2NS40MTFjMCwuMTcyLjAzNC4zMzkuMDk0LjQ5NS4xMTMuMjk1LjMyNC41NTEuNjA5LjcxNmw0LjkxNCwyLjcwMmMuMjE0LjEyNC40NTQuMTg2LjY5NS4xODYuMjQzLDAsLjQ4Ni0uMDYzLjcwNS0uMTg5bDQuNDQ2LTIuNzAyYy40My0uMjQ4LjY5Ny0uNzExLjY5Ny0xLjIwN3YtNS40MTFjMC0uNDk2LS4yNjctLjk1OS0uNjk3LTEuMjA3Wm0tMTAuNDM0LjU3NWw0LjY4Ni0yLjcwNmMuMTEzLS4wNjUuMjM5LS4wOTguMzY1LS4wOThzLjI1Mi4wMzMuMzY1LjA5OGwyLjgyNywxLjYzMiwxLjg1OSwxLjA3M2MuMDA3LjAwNC4wMS4wMTMuMDE3LjAxN2wtNS4wMzQsMi44Ny01LjMxNS0yLjY1OGMuMDYxLS4wOS4xMzItLjE3NC4yMjktLjIyOVptMi45NCw4LjI5MmwtMi45NC0xLjYxN2MtLjIyNS0uMTMtLjM2NS0uMzcyLS4zNjUtLjYzMnYtNC45OTJsNS4wNjUsMi41MzN2NS42NzVsLTEuNzYtLjk2OFptNy41MjctMi4yNDljMCwuMjYtLjE0LjUwMi0uMzcxLjYzNmwtNC40NDYsMi43MDJjLS4wNDcuMDI3LS4xMDIuMDI1LS4xNTQuMDQxdi01Ljg1Mmw0Ljk3MS0yLjgzNHY1LjMwN1oiIGZpbGw9IiM5Y2ViZmYiIHN0cm9rZS13aWR0aD0iMCIgLz48cGF0aCBkPSJtMTAuNjAzLDguMTQ1Yy0uNzU0LDAtMS4zNjUuNjExLTEuMzY1LDEuMzY1cy42MTEsMS4zNjUsMS4zNjUsMS4zNjUsMS4zNjUtLjYxMSwxLjM2NS0xLjM2NS0uNjExLTEuMzY1LTEuMzY1LTEuMzY1Wm0wLTMuNjY4Yy42OTEsMCwxLjI1MS0uNTYsMS4yNTEtMS4yNTFzLS41Ni0xLjI1MS0xLjI1MS0xLjI1MS0xLjI1MS41Ni0xLjI1MSwxLjI1MS41NiwxLjI1MSwxLjI1MSwxLjI1MVptLTUuNzQ4LDcuMjE3Yy0uNjkxLDAtMS4yNTEuNTYtMS4yNTEsMS4yNTFzLjU2LDEuMjUxLDEuMjUxLDEuMjUxLDEuMjUxLS41NiwxLjI1MS0xLjI1MS0uNTYtMS4yNTEtMS4yNTEtMS4yNTFabTExLjQ5Ni00LjE0NWMuNjkxLDAsMS4yNTEtLjU2LDEuMjUxLTEuMjUxcy0uNTYtMS4yNTEtMS4yNTEtMS4yNTEtMS4yNTEuNTYtMS4yNTEsMS4yNTEuNTYsMS4yNTEsMS4yNTEsMS4yNTFabTAsNC4wNTVjLS42OTEsMC0xLjI1MS41Ni0xLjI1MSwxLjI1MXMuNTYsMS4yNTEsMS4yNTEsMS4yNTEsMS4yNTEtLjU2LDEuMjUxLTEuMjUxLS41Ni0xLjI1MS0xLjI1MS0xLjI1MVptLTUuNzQ4LDMuMTY2Yy0uNjkxLDAtMS4yNTEuNTYtMS4yNTEsMS4yNTFzLjU2LDEuMjUxLDEuMjUxLDEuMjUxLDEuMjUxLS41NiwxLjI1MS0xLjI1MS0uNTYtMS4yNTEtMS4yNTEtMS4yNTFaTTQuODU1LDUuMjg4Yy0uNjkxLDAtMS4yNTEuNTYtMS4yNTEsMS4yNTFzLjU2LDEuMjUxLDEuMjUxLDEuMjUxLDEuMjUxLS41NiwxLjI1MS0xLjI1MS0uNTYtMS4yNTEtMS4yNTEtMS4yNTFaIiBmaWxsPSJ1cmwoI3V1aWQtNTE2NGFlZTktZjNjMi00MGNmLTkzYzEtYWM0MTk4YjNhNmYxKSIgc3Ryb2tlLXdpZHRoPSIwIiAvPjxwYXRoIGQ9Im0xMC42MDMsMS41NzdjLS45MDksMC0xLjY0OS43NC0xLjY0OSwxLjY0OXMuNzQsMS42NDksMS42NDksMS42NDksMS42NDktLjc0LDEuNjQ5LTEuNjQ5LS43NC0xLjY0OS0xLjY0OS0xLjY0OVptMCwyLjljLS42OTEsMC0xLjI1MS0uNTYtMS4yNTEtMS4yNTFzLjU2LTEuMjUxLDEuMjUxLTEuMjUxLDEuMjUxLjU2LDEuMjUxLDEuMjUxLS41NiwxLjI1MS0xLjI1MSwxLjI1MVptLTUuNzQ4LDYuODE4Yy0uOTA5LDAtMS42NDkuNzQtMS42NDksMS42NDlzLjc0LDEuNjQ5LDEuNjQ5LDEuNjQ5LDEuNjQ5LS43NCwxLjY0OS0xLjY0OS0uNzQtMS42NDktMS42NDktMS42NDlabTAsMi45Yy0uNjkxLDAtMS4yNTEtLjU2LTEuMjUxLTEuMjUxcy41Ni0xLjI1MSwxLjI1MS0xLjI1MSwxLjI1MS41NiwxLjI1MSwxLjI1MS0uNTYsMS4yNTEtMS4yNTEsMS4yNTFabTExLjQ5Ni0yLjk5MWMtLjkwOSwwLTEuNjQ5Ljc0LTEuNjQ5LDEuNjQ5cy43NCwxLjY0OSwxLjY0OSwxLjY0OSwxLjY0OS0uNzQsMS42NDktMS42NDktLjc0LTEuNjQ5LTEuNjQ5LTEuNjQ5Wm0wLDIuOWMtLjY5MSwwLTEuMjUxLS41Ni0xLjI1MS0xLjI1MXMuNTYtMS4yNTEsMS4yNTEtMS4yNTEsMS4yNTEuNTYsMS4yNTEsMS4yNTEtLjU2LDEuMjUxLTEuMjUxLDEuMjUxWk00Ljg1NSw0Ljg5Yy0uOTA5LDAtMS42NDkuNzQtMS42NDksMS42NDlzLjc0LDEuNjQ5LDEuNjQ5LDEuNjQ5LDEuNjQ5LS43NCwxLjY0OS0xLjY0OS0uNzQtMS42NDktMS42NDktMS42NDlabTAsMi45Yy0uNjkxLDAtMS4yNTEtLjU2LTEuMjUxLTEuMjUxcy41Ni0xLjI1MSwxLjI1MS0xLjI1MSwxLjI1MS41NiwxLjI1MSwxLjI1MS0uNTYsMS4yNTEtMS4yNTEsMS4yNTFabTUuNzQ4LDYuNTgxYy0uOTA5LDAtMS42NDkuNzQtMS42NDksMS42NDlzLjc0LDEuNjQ5LDEuNjQ5LDEuNjQ5LDEuNjQ5LS43NCwxLjY0OS0xLjY0OS0uNzQtMS42NDktMS42NDktMS42NDlabTAsMi45Yy0uNjkxLDAtMS4yNTEtLjU2LTEuMjUxLTEuMjUxcy41Ni0xLjI1MSwxLjI1MS0xLjI1MSwxLjI1MS41NiwxLjI1MSwxLjI1MS0uNTYsMS4yNTEtMS4yNTEsMS4yNTFabTUuNzQ4LTkuMzI0Yy45MDksMCwxLjY0OS0uNzQsMS42NDktMS42NDlzLS43NC0xLjY0OS0xLjY0OS0xLjY0OS0xLjY0OS43NC0xLjY0OSwxLjY0OS43NCwxLjY0OSwxLjY0OSwxLjY0OVptMC0yLjljLjY5MSwwLDEuMjUxLjU2LDEuMjUxLDEuMjUxcy0uNTYsMS4yNTEtMS4yNTEsMS4yNTEtMS4yNTEtLjU2LTEuMjUxLTEuMjUxLjU2LTEuMjUxLDEuMjUxLTEuMjUxWiIgZmlsbD0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIwIiAvPjwvc3ZnPg==" preserveAspectRatio="none" width="100%" height="100%">
+</image>
+</symbol>
+<symbol id="image-ebb72840e4cbd81aa155d1fae0b84796f0d0e144">
+<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHBhdGggZD0iTTMgMjhWMTVsOC01djVsOC01djVsMy0yIDItOWgzbDIgMjR6IiBmaWxsPSIjZThmMmZmIgogICAgICAgIHN0cm9rZT0iIzE0NWRhOSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNOSAyMmgybTQgMGgybTQgMGgyIiBzdHJva2U9IiMxNDVkYTkiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPg==" preserveAspectRatio="none" width="100%" height="100%">
+</image>
+</symbol>
+<symbol id="image-487d71ad6de8f1a0336c23969717e1b06bbaf900">
+<image href="data:image/svg+xml;base64,PHN2ZyBpZD0iZmQ0NTRmMWMtNTUwNi00NGI4LTg3NGUtODgxNGI4YjJmNzBiIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgdmlld0JveD0iMCAwIDE4IDE4Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImYzNGQ5NTY5LTJiZDAtNDAwMi04ZjE2LTNkMDFkODEwNmNiNSIgeDE9IjguODgiIHkxPSIxMi4yMSIgeDI9IjguODgiIHkyPSIwLjIxIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMDA3OGQ0IiAvPjxzdG9wIG9mZnNldD0iMC44MiIgc3RvcC1jb2xvcj0iIzVlYTBlZiIgLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iYmRiNDVhMGItZWI1OC00OTcwLWE2MGEtZmIyY2UzMTRmODY2IiB4MT0iOC44OCIgeTE9IjE2Ljg0IiB4Mj0iOC44OCIgeTI9IjEyLjIxIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwLjE1IiBzdG9wLWNvbG9yPSIjY2NjIiAvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzcwNzA3MCIgLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48dGl0bGU+SWNvbi1jb21wdXRlLTIxPC90aXRsZT48cmVjdCB4PSItMC4xMiIgeT0iMC4yMSIgd2lkdGg9IjE4IiBoZWlnaHQ9IjEyIiByeD0iMC42IiBmaWxsPSJ1cmwoI2YzNGQ5NTY5LTJiZDAtNDAwMi04ZjE2LTNkMDFkODEwNmNiNSkiIC8+PHBvbHlnb24gcG9pbnRzPSIxMS44OCA0LjQ2IDExLjg4IDcuOTUgOC44OCA5LjcxIDguODggNi4yMSAxMS44OCA0LjQ2IiBmaWxsPSIjNTBlNmZmIiAvPjxwb2x5Z29uIHBvaW50cz0iMTEuODggNC40NiA4Ljg4IDYuMjIgNS44OCA0LjQ2IDguODggMi43MSAxMS44OCA0LjQ2IiBmaWxsPSIjYzNmMWZmIiAvPjxwb2x5Z29uIHBvaW50cz0iOC44OCA2LjIyIDguODggOS43MSA1Ljg4IDcuOTUgNS44OCA0LjQ2IDguODggNi4yMiIgZmlsbD0iIzljZWJmZiIgLz48cG9seWdvbiBwb2ludHM9IjUuODggNy45NSA4Ljg4IDYuMjEgOC44OCA5LjcxIDUuODggNy45NSIgZmlsbD0iI2MzZjFmZiIgLz48cG9seWdvbiBwb2ludHM9IjExLjg4IDcuOTUgOC44OCA2LjIxIDguODggOS43MSAxMS44OCA3Ljk1IiBmaWxsPSIjOWNlYmZmIiAvPjxwYXRoIGQ9Ik0xMi40OSwxNS44NGMtMS43OC0uMjgtMS44NS0xLjU2LTEuODUtMy42M0g3LjExYzAsMi4wNy0uMDYsMy4zNS0xLjg0LDMuNjNhMSwxLDAsMCwwLS44OSwxaDlBMSwxLDAsMCwwLDEyLjQ5LDE1Ljg0WiIgZmlsbD0idXJsKCNiZGI0NWEwYi1lYjU4LTQ5NzAtYTYwYS1mYjJjZTMxNGY4NjYpIiAvPjwvc3ZnPg==" preserveAspectRatio="none" width="100%" height="100%">
+</image>
+</symbol>
+<style class="style-fonts">
+      </style>
+</defs>
+<rect x="0" y="0" width="1170" height="611.5" fill="#ffffff">
+</rect>
+<g transform="translate(25 25) rotate(0 248 26.875)">
+<text x="0" y="38.48583984375" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="43px" fill="#172740" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Azure IoT Operations Lab</text>
+</g>
+<g transform="translate(25 85) rotate(0 308.5 14.375)">
+<text x="0" y="20.58544921875" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="23px" fill="#485973" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Simulated oven telemetry with two independent cloud routes</text>
+</g>
+<g stroke-linecap="round" transform="translate(25 141) rotate(0 325 155)">
+<path d="M32 0 C175.71 -1.15, 320.74 -1.24, 618 0 C642.77 1.75, 651.91 7.99, 650 32 C649.08 108.03, 645.06 187.88, 650 278 C651.4 302.59, 636.89 311.4, 618 310 C482.89 306.61, 346.18 306.3, 32 310 C8.8 313.09, 1.82 296.85, 0 278 C2.55 178.41, -1.29 83.67, 0 32 C-0.28 10.57, 7.08 1.04, 32 0" stroke="none" stroke-width="0" fill="#f4f8fd">
+</path>
+<path d="M32 0 C260.12 1.78, 487.58 1.9, 618 0 M32 0 C249.47 0.32, 467.22 0.07, 618 0 M618 0 C639.93 1.52, 649.63 9.77, 650 32 M618 0 C639.02 -0.82, 650.23 8.67, 650 32 M650 32 C650.52 91.22, 650.43 147.96, 650 278 M650 32 C650.63 85.53, 650.92 137.14, 650 278 M650 278 C650.61 299.41, 639.42 309.14, 618 310 M650 278 C649.46 297.42, 640.64 307.89, 618 310 M618 310 C395.66 308.69, 171.86 309.24, 32 310 M618 310 C495.91 308.95, 373.18 308.69, 32 310 M32 310 C11.66 309.53, 1.7 300.29, 0 278 M32 310 C12.01 309.9, 0.58 297.19, 0 278 M0 278 C1.02 186.01, -0.77 90.56, 0 32 M0 278 C-1.3 194.14, -0.46 111.22, 0 32 M0 32 C1.83 10.63, 11.28 0.52, 32 0 M0 32 C-0.58 10.86, 11.35 0.91, 32 0" stroke="#8aa7cb" stroke-width="2" fill="none">
+</path>
+</g>
+<g transform="translate(51 162) rotate(0 22 22)">
+<use href="#image-487d71ad6de8f1a0336c23969717e1b06bbaf900" width="44" height="44" opacity="1">
+</use>
+</g>
+<g transform="translate(112 161) rotate(0 150 18.125)">
+<text x="0" y="25.95556640625" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="29px" fill="#172740" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Ubuntu virtual machine</text>
+</g>
+<g transform="translate(112 202) rotate(0 143.5 13.125)">
+<text x="0" y="18.79541015625" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="21px" fill="#485973" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Azure Arc-enabled K3s cluster</text>
+</g>
+<g transform="translate(112 232) rotate(0 118.5 10.625)">
+<text x="0" y="15.21533203125" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="17px" fill="#485973" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Simulates an on-premises host</text>
+</g>
+<g stroke-linecap="round" transform="translate(53 285) rotate(0 92 54.5)">
+<path d="M27.25 0 C57.83 -0.55, 83.74 1.64, 156.75 0 C173.32 3.47, 184.31 7.62, 184 27.25 C182.94 45.17, 181.77 71.74, 184 81.75 C180.77 100.59, 176.16 108.72, 156.75 109 C122.44 109.76, 90.02 106.82, 27.25 109 C7.72 110.04, 3.57 99.03, 0 81.75 C2.45 67.64, 2.22 56.24, 0 27.25 C1.65 10.92, 6.66 -3.56, 27.25 0" stroke="none" stroke-width="0" fill="#ffffff">
+</path>
+<path d="M27.25 0 C66.36 -0.41, 105.42 -1.64, 156.75 0 M27.25 0 C70.58 0.47, 111.52 0.55, 156.75 0 M156.75 0 C176.82 -0.34, 185.78 8.3, 184 27.25 M156.75 0 C173.28 -0.03, 182.04 10.88, 184 27.25 M184 27.25 C182.66 38.58, 185.75 54.71, 184 81.75 M184 27.25 C183.99 42.55, 183.54 58.76, 184 81.75 M184 81.75 C182.47 101.29, 172.92 110.51, 156.75 109 M184 81.75 C185.76 97.69, 174.32 109.78, 156.75 109 M156.75 109 C115.56 108.82, 77.78 111.11, 27.25 109 M156.75 109 C124.64 109.52, 92.19 109.54, 27.25 109 M27.25 109 C10.1 109.25, 0.48 97.96, 0 81.75 M27.25 109 C9.83 107.44, -0.27 100.29, 0 81.75 M0 81.75 C-0.25 65.43, 1 46.84, 0 27.25 M0 81.75 C0.48 61.34, -0.28 40.8, 0 27.25 M0 27.25 C-0.16 8.61, 8.29 -0.72, 27.25 0 M0 27.25 C-1.42 9.41, 9.02 0.06, 27.25 0" stroke="#577ba7" stroke-width="2" fill="none">
+</path>
+</g>
+<g transform="translate(67 293) rotate(0 15 15)">
+<use href="#image-ebb72840e4cbd81aa155d1fae0b84796f0d0e144" width="30" height="30" opacity="1">
+</use>
+</g>
+<g transform="translate(67 328) rotate(0 79.5 11.875)">
+<text x="0" y="17.00537109375" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="19px" fill="#172740" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">OPC UA simulator</text>
+</g>
+<g transform="translate(67 359) rotate(0 59.5 10.625)">
+<text x="0" y="15.21533203125" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="17px" fill="#485973" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Oven telemetry</text>
+</g>
+<g stroke-linecap="round" transform="translate(329 270) rotate(0 154 70)">
+<path d="M32 0 C127 0.59, 223.43 -1.53, 276 0 C297.89 -2.02, 306.71 10.42, 308 32 C306.36 54.36, 308.9 74.98, 308 108 C307.34 127.43, 295.07 138.03, 276 140 C211.13 145.37, 140.8 141.17, 32 140 C9.81 138.99, -1.89 130.05, 0 108 C1.95 86.12, -1.05 56.58, 0 32 C3.58 7.23, 9.41 -0.97, 32 0" stroke="none" stroke-width="0" fill="#e8f2ff">
+</path>
+<path d="M32 0 C82.07 0.87, 130.1 -1.43, 276 0 M32 0 C101.82 -1.53, 172.06 -0.88, 276 0 M276 0 C296.54 1.79, 307.93 10, 308 32 M276 0 C298.97 0.77, 308.45 11.65, 308 32 M308 32 C307.95 49.32, 306.24 67.26, 308 108 M308 32 C308.83 60.01, 307.57 88.18, 308 108 M308 108 C308.33 128, 297.26 139.88, 276 140 M308 108 C307.45 131.4, 299.43 139.06, 276 140 M276 140 C217.26 137.13, 157.28 136.47, 32 140 M276 140 C204.03 141.29, 131.2 140.2, 32 140 M32 140 C11.72 140.96, -0.73 128.46, 0 108 M32 140 C10.81 141.58, -1.13 127.63, 0 108 M0 108 C-1.92 89.64, -1.24 70.94, 0 32 M0 108 C0.31 92.42, -0.21 77.45, 0 32 M0 32 C1.84 9.77, 12.47 -1.96, 32 0 M0 32 C-2.27 11.12, 9.85 -0.79, 32 0" stroke="#145da9" stroke-width="2" fill="none">
+</path>
+</g>
+<g transform="translate(347 289) rotate(0 17.5 17.5)">
+<use href="#image-39edae6309fa514e1e7c0c0c6917f07474a008f0" width="35" height="35" opacity="1">
+</use>
+</g>
+<g transform="translate(393 288) rotate(0 106.5 13.75)">
+<text x="0" y="19.6904296875" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="22px" fill="#172740" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Azure IoT Operations</text>
+</g>
+<g transform="translate(393 328) rotate(0 103 10)">
+<text x="0" y="14.3203125" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="16px" fill="#485973" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">MQTT broker and data flows</text>
+</g>
+<g transform="translate(393 362) rotate(0 96.5 10)">
+<text x="0" y="14.3203125" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="16px" fill="#485973" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Transforms oven telemetry</text>
+</g>
+<g transform="translate(250 311) rotate(0 32.5 10)">
+<text x="0" y="14.3203125" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="16px" fill="#145da9" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">OPC UA</text>
+</g>
+<g stroke-linecap="round">
+<g transform="translate(245 340) rotate(0 38 0)">
+<path d="M0 0 C28.9 0, 57.81 0, 76 0 M0 0 C21.34 0, 42.68 0, 76 0" stroke="#145da9" stroke-width="3" fill="none">
+</path>
+</g>
+<g transform="translate(245 340) rotate(0 38 0)">
+<path d="M76 0 C70.83 2.41, 65.66 4.82, 62.41 6.34 L62.41 6.34 C62.41 2.78, 62.41 -0.78, 62.41 -6.34 L62.41 -6.34 C67.42 -4, 72.43 -1.66, 76 0" stroke="none" stroke-width="0" fill="#145da9" fill-rule="evenodd">
+</path>
+<path d="M76 0 C70.83 2.41, 65.66 4.82, 62.41 6.34 M62.41 6.34 C62.41 2.78, 62.41 -0.78, 62.41 -6.34 M62.41 -6.34 C67.42 -4, 72.43 -1.66, 76 0" stroke="#145da9" stroke-width="3" fill="none">
+</path>
+</g>
+</g>
+<mask>
+</mask>
+<g stroke-linecap="round" transform="translate(820 140) rotate(0 162.5 38)">
+<path d="M19 0 C116.13 -0.84, 207.95 -4.55, 306 0 C316.35 1.41, 327.72 8.52, 325 19 C324.18 25.37, 326.93 38.02, 325 57 C322.28 69.79, 316.58 77.86, 306 76 C217.65 77.37, 127.78 75.73, 19 76 C6.48 78.08, 1.61 66.37, 0 57 C-1.49 48.69, -2.84 40.75, 0 19 C0.23 6.75, 7.4 -2.97, 19 0" stroke="none" stroke-width="0" fill="#f7f9fc">
+</path>
+<path d="M19 0 C81.62 1.37, 141.77 2.97, 306 0 M19 0 C134.4 2.41, 248.54 2.55, 306 0 M306 0 C320.48 -1.93, 325.23 5.9, 325 19 M306 0 C317.64 -2.24, 325.67 5.69, 325 19 M325 19 C324.04 28.8, 324.72 38.87, 325 57 M325 19 C324.47 30.79, 325.57 43.23, 325 57 M325 57 C325.04 70.92, 318.44 76.63, 306 76 M325 57 C324.44 71.12, 316.96 76.23, 306 76 M306 76 C218.08 78.63, 130.65 76.4, 19 76 M306 76 C195.87 78.12, 85.4 78.1, 19 76 M19 76 C7.44 74.4, 0.84 70.96, 0 57 M19 76 C5.28 74.65, 1.76 68.4, 0 57 M0 57 C0.07 47.75, -0.4 33.99, 0 19 M0 57 C-0.35 46.66, -0.41 36.42, 0 19 M0 19 C1.85 4.57, 5.33 -0.43, 19 0 M0 19 C0.64 7.04, 8.62 2.11, 19 0" stroke="#64748b" stroke-width="2" fill="none">
+</path>
+</g>
+<g transform="translate(840 158) rotate(0 18 18)">
+<use href="#image-bfe2678c9694587ed692b8ea64894879a952185a" width="36" height="36" opacity="1">
+</use>
+</g>
+<g transform="translate(894 149) rotate(0 54.5 15)">
+<text x="0" y="21.48046875" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="24px" fill="#172740" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Azure Arc</text>
+</g>
+<g transform="translate(894 181) rotate(0 101 11.25)">
+<text x="0" y="16.1103515625" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="18px" fill="#485973" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Manages the K3s cluster</text>
+</g>
+<g stroke-linecap="round">
+<g transform="translate(811 178) rotate(0 -64 0)">
+<path d="M0 0 C-41.31 0, -82.62 0, -128 0" stroke="#64748b" stroke-width="3.5" fill="none" stroke-dasharray="1.5 9">
+</path>
+</g>
+<g transform="translate(811 178) rotate(0 -64 0)">
+<path d="M-128 0 C-123.61 -2.05, -119.23 -4.09, -114.41 -6.34 L-114.41 -6.34 C-114.41 -1.81, -114.41 2.71, -114.41 6.34 L-114.41 6.34 C-117.88 4.72, -121.36 3.1, -128 0" stroke="none" stroke-width="0" fill="#64748b" fill-rule="evenodd">
+</path>
+<path d="M-128 0 C-123.61 -2.05, -119.23 -4.09, -114.41 -6.34 M-114.41 -6.34 C-114.41 -1.81, -114.41 2.71, -114.41 6.34 M-114.41 6.34 C-117.88 4.72, -121.36 3.1, -128 0" stroke="#64748b" stroke-width="3.5" fill="none">
+</path>
+</g>
+</g>
+<mask>
+</mask>
+<g stroke-linecap="round" transform="translate(820 247) rotate(0 162.5 57.5)">
+<path d="M28.75 0 C124.56 1.64, 223.44 0.33, 296.25 0 C318.38 1.3, 323.19 10.98, 325 28.75 C325.36 40.12, 325.86 51.1, 325 86.25 C325.7 104.5, 318.25 112.22, 296.25 115 C202.98 114.86, 116.21 112.79, 28.75 115 C8.01 114.35, -0.86 104.25, 0 86.25 C1.4 64.45, -1.24 45.98, 0 28.75 C0.4 7.77, 7.4 0.49, 28.75 0" stroke="none" stroke-width="0" fill="#edf6ff">
+</path>
+<path d="M28.75 0 C124.24 -1.52, 221.98 -2.53, 296.25 0 M28.75 0 C103.09 -0.3, 177.07 -0.46, 296.25 0 M296.25 0 C314.97 0.92, 325.42 10.64, 325 28.75 M296.25 0 C315.69 1.89, 325.82 9.39, 325 28.75 M325 28.75 C324.81 44.44, 325.76 56.16, 325 86.25 M325 28.75 C326.24 41.96, 325.59 54.15, 325 86.25 M325 86.25 C323.52 107.06, 316.42 113.47, 296.25 115 M325 86.25 C324.44 104.92, 314.24 114.48, 296.25 115 M296.25 115 C203.62 116.42, 110.51 116.1, 28.75 115 M296.25 115 C214.49 116.69, 131.12 116.31, 28.75 115 M28.75 115 C10.73 115.69, 1.88 104.16, 0 86.25 M28.75 115 C7.73 113.23, 2.16 107.52, 0 86.25 M0 86.25 C2.17 69.1, -0.4 54.01, 0 28.75 M0 86.25 C0.27 72.84, -0.14 58.53, 0 28.75 M0 28.75 C1.86 11.25, 10.7 -0.75, 28.75 0 M0 28.75 C-2.02 10.46, 9.33 -0.56, 28.75 0" stroke="#145da9" stroke-width="2" fill="none">
+</path>
+</g>
+<g transform="translate(840 278) rotate(0 19 19)">
+<use href="#image-938a55f166dfdca9b53a06e12611f8ddc1043f2a" width="38" height="38" opacity="1">
+</use>
+</g>
+<g transform="translate(894 258) rotate(0 63.5 9.375)">
+<text x="0" y="13.42529296875" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="15px" fill="#145da9" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">DEFAULT ROUTE</text>
+</g>
+<g transform="translate(894 282) rotate(0 106.5 16.25)">
+<text x="0" y="23.2705078125" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="26px" fill="#172740" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Azure Event Hubs</text>
+</g>
+<g transform="translate(894 323) rotate(0 106 11.875)">
+<text x="0" y="17.00537109375" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="19px" fill="#485973" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Receives oven telemetry</text>
+</g>
+<g stroke-linecap="round">
+<g transform="translate(645 308) rotate(0 83 0)">
+<path d="M0 0 C49.92 0, 99.84 0, 166 0 M0 0 C58.44 0, 116.89 0, 166 0" stroke="#145da9" stroke-width="3" fill="none">
+</path>
+</g>
+<g transform="translate(645 308) rotate(0 83 0)">
+<path d="M166 0 C161.91 1.91, 157.82 3.81, 152.41 6.34 L152.41 6.34 C152.41 1.88, 152.41 -2.59, 152.41 -6.34 L152.41 -6.34 C157.36 -4.03, 162.32 -1.72, 166 0" stroke="none" stroke-width="0" fill="#145da9" fill-rule="evenodd">
+</path>
+<path d="M166 0 C161.91 1.91, 157.82 3.81, 152.41 6.34 M152.41 6.34 C152.41 1.88, 152.41 -2.59, 152.41 -6.34 M152.41 -6.34 C157.36 -4.03, 162.32 -1.72, 166 0" stroke="#145da9" stroke-width="3" fill="none">
+</path>
+</g>
+</g>
+<mask>
+</mask>
+<g stroke-linecap="round" transform="translate(820 408) rotate(0 162.5 70.5)">
+<path d="M32 0 C98.13 -0.67, 162.51 -4.51, 293 0 C311.3 -0.65, 322.92 9.29, 325 32 C323.06 51.36, 322.54 74.62, 325 109 C322.79 129.91, 316.12 137.81, 293 141 C193.97 142.8, 101.74 141.69, 32 141 C12.33 144.12, -0.35 131.82, 0 109 C3.37 92.14, 0.9 66.13, 0 32 C-1.18 9.67, 8.03 -2.38, 32 0" stroke="none" stroke-width="0" fill="#f6f0ff">
+</path>
+<path d="M32 0 C120.49 -0.59, 206.99 0.58, 293 0 M32 0 C103.49 0.33, 174.24 0.56, 293 0 M293 0 C316.06 0.49, 323.67 10.58, 325 32 M293 0 C313.93 0.14, 323.7 12.18, 325 32 M325 32 C325.42 49.99, 323.69 71.72, 325 109 M325 32 C325.93 58.31, 324.6 85.01, 325 109 M325 109 C326.62 131.46, 315.87 140.76, 293 141 M325 109 C326.73 130.86, 316.13 140.69, 293 141 M293 141 C214.97 138.81, 138.41 138.64, 32 141 M293 141 C210.29 139.49, 128.73 139.44, 32 141 M32 141 C11.87 141.55, 1.19 130.88, 0 109 M32 141 C12.41 139.85, -0.8 132.03, 0 109 M0 109 C-0.41 86.79, 1.4 65.85, 0 32 M0 109 C-0.4 81.12, 0.24 53.57, 0 32 M0 32 C-0.14 11.61, 9.45 -0.15, 32 0 M0 32 C-1.89 11.76, 10.7 -0.44, 32 0" stroke="#6a37ae" stroke-width="2" fill="none">
+</path>
+</g>
+<g transform="translate(837 438) rotate(0 22 22)">
+<use href="#image-2e6d203a7ed3413833fc09d70d5c6eb66e2f5048" width="44" height="44" opacity="1">
+</use>
+</g>
+<g transform="translate(894 419) rotate(0 98 9.375)">
+<text x="0" y="13.42529296875" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="15px" fill="#6a37ae" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">OPTIONAL DIRECT ROUTE</text>
+</g>
+<g transform="translate(894 443) rotate(0 98 16.875)">
+<text x="0" y="24.16552734375" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="27px" fill="#172740" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Microsoft Fabric</text>
+</g>
+<g transform="translate(894 479) rotate(0 110.5 10.625)">
+<text x="0" y="15.21533203125" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="17px" fill="#485973" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Eventstream over Kafka/TLS</text>
+</g>
+<g transform="translate(894 508) rotate(0 118.5 9.375)">
+<text x="0" y="13.42529296875" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="15px" fill="#485973" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">System-assigned managed identity</text>
+</g>
+<g stroke-linecap="round">
+<g transform="translate(645 380) rotate(0 83 43.5)">
+<path d="M0 0 C27.59 0, 55.19 0, 99 0 M99 0 C99 30.21, 99 60.42, 99 87 M99 87 C117.31 87, 135.61 87, 166 87" stroke="#6a37ae" stroke-width="3.5" fill="none" stroke-dasharray="8 11">
+</path>
+</g>
+<g transform="translate(645 380) rotate(0 83 43.5)">
+<path d="M166 87 C162.21 88.77, 158.42 90.53, 152.41 93.34 L152.41 93.34 C152.41 88.94, 152.41 84.53, 152.41 80.66 L152.41 80.66 C156.12 82.39, 159.83 84.12, 166 87" stroke="none" stroke-width="0" fill="#6a37ae" fill-rule="evenodd">
+</path>
+<path d="M166 87 C162.21 88.77, 158.42 90.53, 152.41 93.34 M152.41 93.34 C152.41 88.94, 152.41 84.53, 152.41 80.66 M152.41 80.66 C156.12 82.39, 159.83 84.12, 166 87" stroke="#6a37ae" stroke-width="3.5" fill="none">
+</path>
+</g>
+</g>
+<mask>
+</mask>
+<g stroke-linecap="round">
+<g transform="translate(25 575) rotate(0 20 0)">
+<path d="M0 0 C12.57 0, 25.15 0, 40 0 M0 0 C10.65 0, 21.3 0, 40 0" stroke="#145da9" stroke-width="3" fill="none">
+</path>
+</g>
+</g>
+<mask>
+</mask>
+<g transform="translate(77 564) rotate(0 69 11.25)">
+<text x="0" y="16.1103515625" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="18px" fill="#485973" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Default data flow</text>
+</g>
+<g stroke-linecap="round">
+<g transform="translate(330 575) rotate(0 20 0)">
+<path d="M0 0 C15.42 0, 30.84 0, 40 0" stroke="#6a37ae" stroke-width="3.5" fill="none" stroke-dasharray="8 11">
+</path>
+</g>
+</g>
+<mask>
+</mask>
+<g transform="translate(382 564) rotate(0 98.5 11.25)">
+<text x="0" y="16.1103515625" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="18px" fill="#485973" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Optional direct data flow</text>
+</g>
+<g stroke-linecap="round">
+<g transform="translate(695 575) rotate(0 20 0)">
+<path d="M0 0 C10.27 0, 20.54 0, 40 0" stroke="#64748b" stroke-width="3.5" fill="none" stroke-dasharray="1.5 9">
+</path>
+</g>
+</g>
+<mask>
+</mask>
+<g transform="translate(747 564) rotate(0 96.5 11.25)">
+<text x="0" y="16.1103515625" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="18px" fill="#485973" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Azure Arc management</text>
+</g>
+</svg>
