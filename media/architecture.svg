@@ -157,8 +157,8 @@
 <g transform="translate(894 282) rotate(0 106.5 16.25)">
 <text x="0" y="23.2705078125" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="26px" fill="#172740" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Azure Event Hubs</text>
 </g>
-<g transform="translate(894 323) rotate(0 58.5 11.875)">
-<text x="0" y="17.00537109375" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="19px" fill="#485973" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">destinationeh</text>
+<g transform="translate(894 323) rotate(0 106 11.875)">
+<text x="0" y="17.00537109375" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="19px" fill="#485973" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Receives oven telemetry</text>
 </g>
 <g stroke-linecap="round">
 <g transform="translate(645 308) rotate(0 83 0)">
