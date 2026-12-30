@@ -11,8 +11,6 @@ Deploy an Ubuntu VM that runs Azure IoT Operations on an Azure Arc-enabled K3s c
 
 ![An OPC UA simulator feeds Azure IoT Operations in an Azure Arc-enabled K3s cluster. Azure Event Hubs is the default destination. An optional flow sends directly to Microsoft Fabric Eventstream using system-assigned managed identity.](media/architecture.svg)
 
-[Editable Excalidraw source](media/architecture.excalidraw)
-
 ## Quick start
 
 Use Azure Cloud Shell in Bash mode or local Bash with the Azure CLI. Check `az account show` and run `az login` if needed. Review the [deployment requirements](docs/lab-guide.md#before-you-deploy) before starting.
