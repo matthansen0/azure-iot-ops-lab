@@ -11,8 +11,9 @@ fail() {
 }
 
 fixture="$work/repo"
-mkdir -p "$fixture/vm" "$fixture/tests"
+mkdir -p "$fixture/docs" "$fixture/vm" "$fixture/tests"
 cp "$repo_root/deploy.sh" "$repo_root/destroy.sh" "$repo_root/README.md" "$fixture/"
+cp "$repo_root"/docs/*.md "$fixture/docs/"
 cp "$repo_root/vm/cloud-init-aio.tmpl.yaml" "$fixture/vm/"
 cp "$repo_root/tests/test-quickstart.sh" "$fixture/tests/"
 
@@ -64,7 +65,8 @@ bash "$fixture/tests/test-quickstart.sh" --export-applied-manifest "$work/render
 grep -Fq 'image: mcr.microsoft.com/iotedge/opc-plc@sha256:fa926a6fc4a58d77abe034c8483d91e91aa768c5a50ea3f5d86e45b66d955486' "$work/rendered.yaml" ||
   fail "The exported simulator manifest must contain the pinned image."
 
-printf '\n[Broken link](https://example.test/lab-rot-broken) and [IPv6 link](https://[2001:db8::1]/lab-rot).\n' >> "$fixture/README.md"
+printf '\n[IPv6 link](https://[2001:db8::1]/lab-rot).\n' >> "$fixture/README.md"
+printf '\n[Broken link](https://example.test/lab-rot-broken).\n' >> "$fixture/docs/lab-guide.md"
 run_watcher
 grep -Fxq 'https://packages.microsoft.com/repos/azure-cli/' "$work/checked-urls.txt" ||
   fail "The watcher must check the APT repository URL without its printf escape."
@@ -74,7 +76,7 @@ fi
 grep -Fxq 'https://[2001:db8::1]/lab-rot' "$work/checked-urls.txt" ||
   fail "The watcher must still probe links with a bracketed IPv6 host."
 grep -Fxq 'Link check failed for https://example.test/lab-rot-broken (HTTP 404).' "$fixture/findings.txt" ||
-  fail "The watcher must still report a real broken link."
+  fail "The watcher must report a broken link in a supplemental guide."
 assert_no_simulator_findings "The watcher must scan the successfully pinned simulator image."
 if grep -Eq 'Azure CLI extension add (is not version-pinned|uses --upgrade|allows preview)' "$fixture/findings.txt"; then
   fail "The watcher must not flag an explicitly version-pinned extension upgrade."
