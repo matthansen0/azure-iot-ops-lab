@@ -108,7 +108,8 @@ jobs:
           # ----------------------------------------------------------------------
           # 4) External link rot in learner-facing docs/scripts
           # ----------------------------------------------------------------------
-          mapfile -t urls < <(grep -RhoE 'https://[^"() <>]+' README.md vm/cloud-init-aio.tmpl.yaml | sed 's/[.,;:]$//' | sort -u || true)
+          url_pattern="https://([[:alnum:]]|\\[[[:xdigit:].]*:[[:xdigit:].:]+\\])[^\"'()[:space:]<>\\\\]*"
+          mapfile -t urls < <(grep -hoE "$url_pattern" README.md vm/cloud-init-aio.tmpl.yaml | sed 's/[.,;:]$//' | sort -u || true)
 
           for url in "${urls[@]:-}"; do
             [[ -z "$url" ]] && continue
@@ -217,7 +218,8 @@ jobs:
           # ----------------------------------------------------------------------
           # Flag direct remote execution patterns (curl|bash, wget|sh, etc.).
           mapfile -t direct_exec_lines < <(
-            grep -nE 'curl[^\n\|]*\|\s*(bash|sh)|wget[^\n\|]*\|\s*(bash|sh)' deploy.sh vm/cloud-init-aio.tmpl.yaml || true
+            grep -nE "(^|[[:space:];&|()])(curl|wget)[^|]*\|[[:space:]]*(env[[:space:]]+)?([A-Za-z_][A-Za-z0-9_]*=(\"[^\"]*\"|'[^']*'|[^[:space:]]+)[[:space:]]+)*(bash|sh)([[:space:];&|<>()]|$)" deploy.sh vm/cloud-init-aio.tmpl.yaml \
+              | grep -vE '^[^:]+:[0-9]+:[[:space:]]*#' || true
           )
           for line in "${direct_exec_lines[@]:-}"; do
             [[ -z "$line" ]] && continue
@@ -345,7 +347,7 @@ jobs:
 
           stamp=$(date -u +"%Y-%m-%d %H:%M:%SZ")
           if [[ -n "$existing" ]]; then
-            gh issue comment "$existing" --body "Repeated on $stamp by .github/workflows/lab-rot-watch.yml with unchanged findings fingerprint \\`$FINGERPRINT\\`."
+            gh issue comment "$existing" --body "Repeated on $stamp by .github/workflows/lab-rot-watch.yml with unchanged findings fingerprint $FINGERPRINT."
           else
             title="Lab rot watch findings ($(date -u +%Y-%m-%d))"
             gh issue create --title "$title" --label lab-rot --body-file findings.md

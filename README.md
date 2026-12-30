@@ -5,44 +5,50 @@
 ![Ubuntu 24.04](https://img.shields.io/badge/Ubuntu-24.04-E95420)
 ![K3s](https://img.shields.io/badge/Kubernetes-K3s-326CE5)
 
-Spin up an Ubuntu VM and let it **self‑provision** an end‑to‑end **Azure IoT Operations** (AIO) lab: K3s, Arc connect, AIO foundation, the **embedded quickstarts** (devices, assets, data flow), and a simulator — all from **Azure Cloud Shell** with two scripts. Tear it down with one more.
+Deploy an Ubuntu VM from **Azure Cloud Shell** or a local Bash shell. The VM sets up an end-to-end **Azure IoT Operations** (AIO) lab with K3s, Azure Arc, an OPC UA simulator, and a sample data flow to Azure Event Hubs. A separate script cleans up the lab.
 
 ## 🖼️ Architecture Diagram
 
-![Diagram](media/diagram.png)
+![Lab architecture from the simulated device to Azure Event Hubs](media/diagram.png)
+
+The Ubuntu VM stands in for an on-premises host. The OPC UA simulator and Azure IoT Operations run on the VM's Arc-enabled K3s cluster. Azure Arc manages the cluster, and the IoT Operations data flow sends transformed simulator messages to Azure Event Hubs.
 
 ---
 
 ## ✨ What this automates
 
-- **Arc‑enable** a K3s cluster and turn on **cluster‑connect** + **custom locations** features.  
-- Deploy **Azure IoT Operations** (foundation + instance).  
-- Run the two **official AIO quickstarts** end‑to‑end (this repo embeds their steps):
-  - **[Deploy AIO (quickstart)](https://learn.microsoft.com/azure/iot-operations/)** 
-  - **[Configure your cluster (quickstart)](https://learn.microsoft.com/azure/iot-operations/get-started-end-to-end-sample/quickstart-configure)**
+- **Arc-enable** a K3s cluster with cluster connect, custom locations, and workload identity.
+- Deploy the **Azure IoT Operations** foundation and instance.
+- Deploy the simulator and configure the sample device, asset, and data flow using the upstream quickstart template.
 
 > [!NOTE]
-> *There is existing automated builds in the above documentation to run this in Codespaces, but the purpose of this repo is to build it out in a VM for a longer-term lab.*
+> The lab adapts Microsoft's [deployment](https://learn.microsoft.com/azure/iot-operations/get-started-end-to-end-sample/quickstart-deploy) and [configuration](https://learn.microsoft.com/azure/iot-operations/get-started-end-to-end-sample/quickstart-configure) quickstarts to run on an Azure VM instead of in GitHub Codespaces.
 
 ---
 
 ## ⚠️ Prerequisite: Azure CLI Login
 
-The assumption is that this deployment will be done from bash in Azure Cloud Shell. Even if you are in Cloud Shell already, it's a good idea before running the deployment script to make sure that you've logged in to Azure CLI, to set the subscription and get a refreshed token:
+Use Azure Cloud Shell in Bash mode or a local Bash shell with Azure CLI, `curl`, `ssh-keygen`, and standard Unix utilities. Run `az account show` to check your Azure CLI session. If you're not signed in, run:
 
 ```bash
 az login
 ```
 
+This sign-in lets `deploy.sh` create the VM in the subscription passed to `--subscription`. The installer inside the VM requires a separate device-code sign-in, which must be allowed by your organization's policies.
+
 Choose a region supported by Azure IoT Operations, such as `eastus2`, and ensure the selected VM size is available in that region and subscription.
+
+- Use a new, dedicated pair of resource groups. Deployment creates Azure resources and incurs charges for the VM, storage, Event Hubs, public IP, and Azure IoT Operations; review [pricing](https://azure.microsoft.com/pricing/) before starting.
+- You need permissions to create resources, register providers, and create role assignments. See the [deployment permissions](https://learn.microsoft.com/azure/iot-operations/deploy-iot-ops/overview-deploy#required-permissions).
 
 ---
 
 ## 🔒 Lab Security notes
 
-- This lab uses your own Azure user credentials for all operations.
-- SSH access to the VM is opened via a Network Security Group (NSG) rule.
-- A local SSH key pair is generated on your local machine for authentication.
+- This is a test deployment, not a production-hardened environment. The VM installer signs in using your Azure user credentials.
+- SSH access is restricted by an NSG rule to the public IPv4 address detected on the deployment machine. If deploying from Cloud Shell, that address may differ from your own machine's address.
+- The deployment reuses the specified SSH public key if it exists. Otherwise, it generates a key pair in the environment running the script.
+- Arc agent automatic upgrades are disabled; maintain and upgrade the agents for a long-running lab.
 
 ## 🧪 Quick start
 
@@ -69,53 +75,85 @@ chmod +x *.sh
 
 ### Complete the installer sign-in
 
+Use the public IP printed by `deploy.sh` and the private key that matches the deployed public key:
+
 ```bash
-ssh -i ~/.ssh/id_rsa azureuser@<VM_PUBLIC_IP>
+ssh -i ~/.ssh/id_rsa "azureuser@<VM_PUBLIC_IP>"
 ```
+
+On the VM, follow the installer log:
 
 ```bash
 sudo tail -f /var/log/aio-install.log
 ```
 
-Cloud-init starts the installer automatically. Follow the log and complete the Azure device-code sign-in when prompted; the installer takes approximately 30–45 minutes. Do not start a second copy of the installer while cloud-init is running.
+Cloud-init starts the installer automatically. Open the device sign-in page shown in the log and enter the displayed code. This signs in the VM installer, not the terminal that ran `deploy.sh`. Allow approximately 30–45 minutes for setup. Do not start a second copy of the installer while cloud-init is running.
 
-![Install Script](media/install-script.png)
+If SSH is unavailable, read the log through the Azure VM agent instead:
+
+```bash
+az vm run-command invoke -g rg-aioCompute -n aio24 --command-id RunShellScript \
+  --scripts 'tail -40 /var/log/aio-install.log' --query 'value[].message' -o tsv
+```
+
+Use the resource group and VM name from your deployment. Repeat the command to check progress. The log can contain sign-in information; don't share it publicly.
+
+Near the end of a successful install, the log shows these stages (other output omitted):
+
+```text
+==> AIO init
+==> AIO create
+==> Simulator + quickstart
+==> All done.
+```
 
 ### Dependency versions
 
-The install script pins the Azure CLI extensions, Helm installer and version, upstream AIO quickstart files, and simulator image. Update these together and validate the full lab before changing the pins. The existing Ubuntu utilities intentionally follow the configured package repositories so they can receive security updates; the lab-rot watcher allows those packages but flags new unpinned packages. The Azure CLI and K3s bootstrap installers also follow their upstream releases.
+The install script pins the Azure CLI package, K3s installer and release, Azure CLI extensions, Helm installer and version, upstream AIO quickstart files, and simulator image. It verifies the Microsoft package-signing key and installer checksums, and APT verifies signed repository metadata. Update the pins and their checksums together, check package availability, and validate a clean deployment after changes. Pinned versions do not receive automatic security updates; maintain them for long-running labs. The existing Ubuntu utilities intentionally follow the configured package repositories so they can receive security updates; the lab-rot watcher allows those packages but flags new unpinned packages.
 
-Run `bash tests/test-quickstart.sh` and `bash tests/test-lab-rot-watch.sh` to check shell syntax, the pinned upstream template contract, simulator failure handling, and lab-rot detection without deploying Azure resources. The tests download the pinned quickstart files. Lab Rot Watch reports quickstart check failures separately from its rendered simulator image check.
+Run `bash tests/test-deploy.sh`, `bash tests/test-bootstrap.sh`, `bash tests/test-quickstart.sh`, and `bash tests/test-lab-rot-watch.sh` to check deployment preflight, cleanup failures, bootstrap pins, shell syntax, workload identity configuration, K3s and Arc readiness, the pinned upstream template contract, simulator failure handling, and lab-rot detection without deploying Azure resources. The tests download pinned upstream artifacts. Lab Rot Watch checks literal HTTPS links in the README and cloud-init template and reports quickstart check failures separately from its rendered simulator image check.
 
-### Verify (optional)
+The VM hosts K3s and the Azure IoT Operations components; a development container would only standardize the local Bash and CLI tooling, not reproduce or validate the VM deployment. Cloud Shell or a local Bash environment is sufficient for these scripts.
+
+### Verify the lab end to end
+
+After the installer logs `All done.`, check the node, workloads, and IoT Operations health from the VM:
 
 ```bash
-# On the VM (or via Arc)
+export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
 kubectl get nodes
 kubectl get pods -n azure-iot-operations
 kubectl get pods -n azure-arc
 kubectl get pods -n cert-manager
-
-# In Azure
-az iot ops list -g rg-aioOps -o table
+sudo env KUBECONFIG="$KUBECONFIG" az iot ops check
 ```
 
-> View install logs on the VM:
->
-> ```bash
-> tail -40 /var/log/aio-install.log
-> ```
+If SSH is unavailable, run the health check from your deployment shell through the VM agent:
 
-> [!TIP]
-> The quickstart's data flow sends simulator messages to an Event Hubs destination.
+```bash
+az vm run-command invoke -g rg-aioCompute -n aio24 --command-id RunShellScript \
+  --scripts 'KUBECONFIG=/etc/rancher/k3s/k3s.yaml az iot ops check' --query 'value[].message' -o tsv
+```
+
+Expect the node to be `Ready`, the workloads to be healthy, and the health check summary to report no warnings or errors. Some checks can be skipped.
+
+Confirm that the data flow delivers a fresh message, not just that Azure resources exist:
+
+1. In the Azure portal, open the Event Hubs namespace in the operations resource group (`rg-aioOps` in the example). Open [Data Explorer](https://learn.microsoft.com/azure/event-hubs/event-hubs-data-explorer) and select `destinationeh`.
+2. Choose **All partition IDs**, the `$Default` consumer group, and **Newest position**, then select **View events**. If access is denied, use an account with the **Azure Event Hubs Data Receiver** role on the lab namespace. It can take several minutes for messages to start flowing.
+3. Open a new event and verify that its JSON payload contains numeric `TemperatureF` and `FillWeight` values and a boolean `Spike` value. Remove any temporary receive access after verification.
 
 ---
 
 ## 🗑️ Clean up
 
+These commands delete **all resources** in both resource groups. Use only dedicated lab groups and confirm the selected subscription before running them.
+
 ```bash
 ./destroy.sh --compute-rg "rg-aioCompute" --ops-rg "rg-aioOps"
 ```
+
+The script requests both deletions and exits nonzero if either request fails. Deletion is asynchronous; use `az group exists --name <group>` to confirm each group is gone.
 
 ---
 

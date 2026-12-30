@@ -14,6 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check deployment preflight
+        run: bash tests/test-deploy.sh
+      - name: Check bootstrap dependencies
+        run: bash tests/test-bootstrap.sh
       - name: Check quickstart contract
         run: bash tests/test-quickstart.sh
       - name: Check lab-rot detection
