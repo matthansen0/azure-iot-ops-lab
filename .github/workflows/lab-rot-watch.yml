@@ -108,8 +108,11 @@ jobs:
           # ----------------------------------------------------------------------
           # 4) External link rot in learner-facing docs/scripts
           # ----------------------------------------------------------------------
+          shopt -s nullglob
+          documentation=(README.md docs/*.md)
+          shopt -u nullglob
           url_pattern="https://([[:alnum:]]|\\[[[:xdigit:].]*:[[:xdigit:].:]+\\])[^\"'()[:space:]<>\\\\]*"
-          mapfile -t urls < <(grep -hoE "$url_pattern" README.md vm/cloud-init-aio.tmpl.yaml | sed 's/[.,;:]$//' | sort -u || true)
+          mapfile -t urls < <(grep -hoE "$url_pattern" "${documentation[@]}" vm/cloud-init-aio.tmpl.yaml | sed 's/[.,;:]$//' | sort -u || true)
 
           for url in "${urls[@]:-}"; do
             [[ -z "$url" ]] && continue
@@ -129,7 +132,7 @@ jobs:
           # 4b) Upstream mutability risk (unversioned GitHub refs)
           # ----------------------------------------------------------------------
           mapfile -t mutable_refs < <(
-            grep -RhoE 'https://raw\.githubusercontent\.com/[^"() <>]+' deploy.sh vm/cloud-init-aio.tmpl.yaml README.md \
+            grep -RhoE 'https://raw\.githubusercontent\.com/[^"() <>]+' deploy.sh vm/cloud-init-aio.tmpl.yaml "${documentation[@]}" \
               | grep -E '/(main|master)/' \
               | sed 's/[.,;:]$//' \
               | sort -u || true
@@ -142,7 +145,7 @@ jobs:
 
           # Require SHA-pinned refs for raw.githubusercontent.com artifact pulls.
           mapfile -t raw_github_urls < <(
-            grep -RhoE 'https://raw\.githubusercontent\.com/[^"() <>]+' deploy.sh vm/cloud-init-aio.tmpl.yaml README.md \
+            grep -RhoE 'https://raw\.githubusercontent\.com/[^"() <>]+' deploy.sh vm/cloud-init-aio.tmpl.yaml "${documentation[@]}" \
               | sed 's/[.,;:]$//' \
               | sort -u || true
           )
@@ -228,7 +231,7 @@ jobs:
 
           # Flag GitHub non-raw endpoints that are likely html pages, not immutable artifacts.
           mapfile -t github_blob_urls < <(
-            grep -RhoE 'https://github\.com/[^"() <>]+' deploy.sh vm/cloud-init-aio.tmpl.yaml README.md \
+            grep -RhoE 'https://github\.com/[^"() <>]+' deploy.sh vm/cloud-init-aio.tmpl.yaml "${documentation[@]}" \
               | grep '/blob/' \
               | sed 's/[.,;:]$//' \
               | sort -u || true
