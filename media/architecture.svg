@@ -1,0 +1,192 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 611.5" width="1170" height="611.5" role="img" aria-labelledby="diagram-title diagram-description">
+<title id="diagram-title">Azure IoT Operations Lab architecture</title>
+<desc id="diagram-description">An OPC UA simulator feeds Azure IoT Operations on an Arc-enabled Ubuntu VM. A solid arrow leads to Azure Event Hubs. A separate dashed arrow leads directly to Microsoft Fabric Eventstream using Kafka/TLS and managed identity.</desc>
+<!-- svg-source:excalidraw -->
+<metadata>
+</metadata>
+<defs>
+<style class="style-fonts">
+      </style>
+</defs>
+<rect x="0" y="0" width="1170" height="611.5" fill="#ffffff">
+</rect>
+<g transform="translate(25 25) rotate(0 247.5 26.875)">
+<text x="0" y="38.48583984375" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="43px" fill="#172740" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Azure IoT Operations Lab</text>
+</g>
+<g transform="translate(25 85) rotate(0 344 14.375)">
+<text x="0" y="20.58544921875" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="23px" fill="#485973" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Simulated oven telemetry with a default and an optional cloud route</text>
+</g>
+<g stroke-linecap="round" transform="translate(25 141) rotate(0 325 155)">
+<path d="M32 0 C175.71 -1.15, 320.74 -1.24, 618 0 C642.77 1.75, 651.91 7.99, 650 32 C649.08 108.03, 645.06 187.88, 650 278 C651.4 302.59, 636.89 311.4, 618 310 C482.89 306.61, 346.18 306.3, 32 310 C8.8 313.09, 1.82 296.85, 0 278 C2.55 178.41, -1.29 83.67, 0 32 C-0.28 10.57, 7.08 1.04, 32 0" stroke="none" stroke-width="0" fill="#f4f8fd">
+</path>
+<path d="M32 0 C260.12 1.78, 487.58 1.9, 618 0 M32 0 C249.47 0.32, 467.22 0.07, 618 0 M618 0 C639.93 1.52, 649.63 9.77, 650 32 M618 0 C639.02 -0.82, 650.23 8.67, 650 32 M650 32 C650.52 91.22, 650.43 147.96, 650 278 M650 32 C650.63 85.53, 650.92 137.14, 650 278 M650 278 C650.61 299.41, 639.42 309.14, 618 310 M650 278 C649.46 297.42, 640.64 307.89, 618 310 M618 310 C395.66 308.69, 171.86 309.24, 32 310 M618 310 C495.91 308.95, 373.18 308.69, 32 310 M32 310 C11.66 309.53, 1.7 300.29, 0 278 M32 310 C12.01 309.9, 0.58 297.19, 0 278 M0 278 C1.02 186.01, -0.77 90.56, 0 32 M0 278 C-1.3 194.14, -0.46 111.22, 0 32 M0 32 C1.83 10.63, 11.28 0.52, 32 0 M0 32 C-0.58 10.86, 11.35 0.91, 32 0" stroke="#8aa7cb" stroke-width="2" fill="none">
+</path>
+</g>
+<g transform="translate(52 161) rotate(0 115.5 18.125)">
+<text x="0" y="25.95556640625" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="29px" fill="#172740" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Azure Ubuntu VM</text>
+</g>
+<g transform="translate(52 202) rotate(0 226.5 13.125)">
+<text x="0" y="18.79541015625" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="21px" fill="#485973" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Arc-enabled K3s cluster (emulated on-premises)</text>
+</g>
+<g stroke-linecap="round" transform="translate(53 285) rotate(0 92 54.5)">
+<path d="M27.25 0 C57.83 -0.55, 83.74 1.64, 156.75 0 C173.32 3.47, 184.31 7.62, 184 27.25 C182.94 45.17, 181.77 71.74, 184 81.75 C180.77 100.59, 176.16 108.72, 156.75 109 C122.44 109.76, 90.02 106.82, 27.25 109 C7.72 110.04, 3.57 99.03, 0 81.75 C2.45 67.64, 2.22 56.24, 0 27.25 C1.65 10.92, 6.66 -3.56, 27.25 0" stroke="none" stroke-width="0" fill="#ffffff">
+</path>
+<path d="M27.25 0 C66.36 -0.41, 105.42 -1.64, 156.75 0 M27.25 0 C70.58 0.47, 111.52 0.55, 156.75 0 M156.75 0 C176.82 -0.34, 185.78 8.3, 184 27.25 M156.75 0 C173.28 -0.03, 182.04 10.88, 184 27.25 M184 27.25 C182.66 38.58, 185.75 54.71, 184 81.75 M184 27.25 C183.99 42.55, 183.54 58.76, 184 81.75 M184 81.75 C182.47 101.29, 172.92 110.51, 156.75 109 M184 81.75 C185.76 97.69, 174.32 109.78, 156.75 109 M156.75 109 C115.56 108.82, 77.78 111.11, 27.25 109 M156.75 109 C124.64 109.52, 92.19 109.54, 27.25 109 M27.25 109 C10.1 109.25, 0.48 97.96, 0 81.75 M27.25 109 C9.83 107.44, -0.27 100.29, 0 81.75 M0 81.75 C-0.25 65.43, 1 46.84, 0 27.25 M0 81.75 C0.48 61.34, -0.28 40.8, 0 27.25 M0 27.25 C-0.16 8.61, 8.29 -0.72, 27.25 0 M0 27.25 C-1.42 9.41, 9.02 0.06, 27.25 0" stroke="#577ba7" stroke-width="2" fill="none">
+</path>
+</g>
+<g transform="translate(67 303) rotate(0 79 11.875)">
+<text x="0" y="17.00537109375" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="19px" fill="#172740" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">OPC UA simulator</text>
+</g>
+<g transform="translate(67 343) rotate(0 59 10.625)">
+<text x="0" y="15.21533203125" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="17px" fill="#485973" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Oven telemetry</text>
+</g>
+<g stroke-linecap="round" transform="translate(329 270) rotate(0 154 70)">
+<path d="M32 0 C127 0.59, 223.43 -1.53, 276 0 C297.89 -2.02, 306.71 10.42, 308 32 C306.36 54.36, 308.9 74.98, 308 108 C307.34 127.43, 295.07 138.03, 276 140 C211.13 145.37, 140.8 141.17, 32 140 C9.81 138.99, -1.89 130.05, 0 108 C1.95 86.12, -1.05 56.58, 0 32 C3.58 7.23, 9.41 -0.97, 32 0" stroke="none" stroke-width="0" fill="#e8f2ff">
+</path>
+<path d="M32 0 C82.07 0.87, 130.1 -1.43, 276 0 M32 0 C101.82 -1.53, 172.06 -0.88, 276 0 M276 0 C296.54 1.79, 307.93 10, 308 32 M276 0 C298.97 0.77, 308.45 11.65, 308 32 M308 32 C307.95 49.32, 306.24 67.26, 308 108 M308 32 C308.83 60.01, 307.57 88.18, 308 108 M308 108 C308.33 128, 297.26 139.88, 276 140 M308 108 C307.45 131.4, 299.43 139.06, 276 140 M276 140 C217.26 137.13, 157.28 136.47, 32 140 M276 140 C204.03 141.29, 131.2 140.2, 32 140 M32 140 C11.72 140.96, -0.73 128.46, 0 108 M32 140 C10.81 141.58, -1.13 127.63, 0 108 M0 108 C-1.92 89.64, -1.24 70.94, 0 32 M0 108 C0.31 92.42, -0.21 77.45, 0 32 M0 32 C1.84 9.77, 12.47 -1.96, 32 0 M0 32 C-2.27 11.12, 9.85 -0.79, 32 0" stroke="#145da9" stroke-width="2" fill="none">
+</path>
+</g>
+<g transform="translate(347 285) rotate(0 125 16.25)">
+<text x="0" y="23.2705078125" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="26px" fill="#172740" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Azure IoT Operations</text>
+</g>
+<g transform="translate(347 325) rotate(0 117 12.5)">
+<text x="0" y="17.900390625" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="20px" fill="#485973" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">MQTT broker + data flows</text>
+</g>
+<g transform="translate(347 362) rotate(0 108 11.25)">
+<text x="0" y="16.1103515625" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="18px" fill="#485973" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Transforms oven telemetry</text>
+</g>
+<g transform="translate(250 311) rotate(0 32 10)">
+<text x="0" y="14.3203125" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="16px" fill="#145da9" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">OPC UA</text>
+</g>
+<g stroke-linecap="round">
+<g transform="translate(245 340) rotate(0 38 0)">
+<path d="M0 0 C28.9 0, 57.81 0, 76 0 M0 0 C21.34 0, 42.68 0, 76 0" stroke="#145da9" stroke-width="3" fill="none">
+</path>
+</g>
+<g transform="translate(245 340) rotate(0 38 0)">
+<path d="M76 0 C70.83 2.41, 65.66 4.82, 62.41 6.34 L62.41 6.34 C62.41 2.78, 62.41 -0.78, 62.41 -6.34 L62.41 -6.34 C67.42 -4, 72.43 -1.66, 76 0" stroke="none" stroke-width="0" fill="#145da9" fill-rule="evenodd">
+</path>
+<path d="M76 0 C70.83 2.41, 65.66 4.82, 62.41 6.34 M62.41 6.34 C62.41 2.78, 62.41 -0.78, 62.41 -6.34 M62.41 -6.34 C67.42 -4, 72.43 -1.66, 76 0" stroke="#145da9" stroke-width="3" fill="none">
+</path>
+</g>
+</g>
+<mask>
+</mask>
+<g stroke-linecap="round" transform="translate(820 140) rotate(0 162.5 38)">
+<path d="M19 0 C116.13 -0.84, 207.95 -4.55, 306 0 C316.35 1.41, 327.72 8.52, 325 19 C324.18 25.37, 326.93 38.02, 325 57 C322.28 69.79, 316.58 77.86, 306 76 C217.65 77.37, 127.78 75.73, 19 76 C6.48 78.08, 1.61 66.37, 0 57 C-1.49 48.69, -2.84 40.75, 0 19 C0.23 6.75, 7.4 -2.97, 19 0" stroke="none" stroke-width="0" fill="#f7f9fc">
+</path>
+<path d="M19 0 C81.62 1.37, 141.77 2.97, 306 0 M19 0 C134.4 2.41, 248.54 2.55, 306 0 M306 0 C320.48 -1.93, 325.23 5.9, 325 19 M306 0 C317.64 -2.24, 325.67 5.69, 325 19 M325 19 C324.04 28.8, 324.72 38.87, 325 57 M325 19 C324.47 30.79, 325.57 43.23, 325 57 M325 57 C325.04 70.92, 318.44 76.63, 306 76 M325 57 C324.44 71.12, 316.96 76.23, 306 76 M306 76 C218.08 78.63, 130.65 76.4, 19 76 M306 76 C195.87 78.12, 85.4 78.1, 19 76 M19 76 C7.44 74.4, 0.84 70.96, 0 57 M19 76 C5.28 74.65, 1.76 68.4, 0 57 M0 57 C0.07 47.75, -0.4 33.99, 0 19 M0 57 C-0.35 46.66, -0.41 36.42, 0 19 M0 19 C1.85 4.57, 5.33 -0.43, 19 0 M0 19 C0.64 7.04, 8.62 2.11, 19 0" stroke="#64748b" stroke-width="2" fill="none">
+</path>
+</g>
+<g transform="translate(841 149) rotate(0 54 15)">
+<text x="0" y="21.48046875" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="24px" fill="#172740" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Azure Arc</text>
+</g>
+<g transform="translate(841 181) rotate(0 101 11.25)">
+<text x="0" y="16.1103515625" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="18px" fill="#485973" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">K3s cluster management</text>
+</g>
+<g stroke-linecap="round">
+<g transform="translate(811 178) rotate(0 -64 0)">
+<path d="M0 0 C-41.31 0, -82.62 0, -128 0" stroke="#64748b" stroke-width="3.5" fill="none" stroke-dasharray="1.5 9">
+</path>
+</g>
+<g transform="translate(811 178) rotate(0 -64 0)">
+<path d="M-128 0 C-123.61 -2.05, -119.23 -4.09, -114.41 -6.34 L-114.41 -6.34 C-114.41 -1.81, -114.41 2.71, -114.41 6.34 L-114.41 6.34 C-117.88 4.72, -121.36 3.1, -128 0" stroke="none" stroke-width="0" fill="#64748b" fill-rule="evenodd">
+</path>
+<path d="M-128 0 C-123.61 -2.05, -119.23 -4.09, -114.41 -6.34 M-114.41 -6.34 C-114.41 -1.81, -114.41 2.71, -114.41 6.34 M-114.41 6.34 C-117.88 4.72, -121.36 3.1, -128 0" stroke="#64748b" stroke-width="3.5" fill="none">
+</path>
+</g>
+</g>
+<mask>
+</mask>
+<g stroke-linecap="round" transform="translate(820 247) rotate(0 162.5 57.5)">
+<path d="M28.75 0 C124.56 1.64, 223.44 0.33, 296.25 0 C318.38 1.3, 323.19 10.98, 325 28.75 C325.36 40.12, 325.86 51.1, 325 86.25 C325.7 104.5, 318.25 112.22, 296.25 115 C202.98 114.86, 116.21 112.79, 28.75 115 C8.01 114.35, -0.86 104.25, 0 86.25 C1.4 64.45, -1.24 45.98, 0 28.75 C0.4 7.77, 7.4 0.49, 28.75 0" stroke="none" stroke-width="0" fill="#edf6ff">
+</path>
+<path d="M28.75 0 C124.24 -1.52, 221.98 -2.53, 296.25 0 M28.75 0 C103.09 -0.3, 177.07 -0.46, 296.25 0 M296.25 0 C314.97 0.92, 325.42 10.64, 325 28.75 M296.25 0 C315.69 1.89, 325.82 9.39, 325 28.75 M325 28.75 C324.81 44.44, 325.76 56.16, 325 86.25 M325 28.75 C326.24 41.96, 325.59 54.15, 325 86.25 M325 86.25 C323.52 107.06, 316.42 113.47, 296.25 115 M325 86.25 C324.44 104.92, 314.24 114.48, 296.25 115 M296.25 115 C203.62 116.42, 110.51 116.1, 28.75 115 M296.25 115 C214.49 116.69, 131.12 116.31, 28.75 115 M28.75 115 C10.73 115.69, 1.88 104.16, 0 86.25 M28.75 115 C7.73 113.23, 2.16 107.52, 0 86.25 M0 86.25 C2.17 69.1, -0.4 54.01, 0 28.75 M0 86.25 C0.27 72.84, -0.14 58.53, 0 28.75 M0 28.75 C1.86 11.25, 10.7 -0.75, 28.75 0 M0 28.75 C-2.02 10.46, 9.33 -0.56, 28.75 0" stroke="#145da9" stroke-width="2" fill="none">
+</path>
+</g>
+<g transform="translate(841 258) rotate(0 36.5 10)">
+<text x="0" y="14.3203125" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="16px" fill="#145da9" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">DEFAULT</text>
+</g>
+<g transform="translate(841 282) rotate(0 114 17.5)">
+<text x="0" y="25.060546875" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="28px" fill="#172740" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Azure Event Hubs</text>
+</g>
+<g transform="translate(841 323) rotate(0 58 11.875)">
+<text x="0" y="17.00537109375" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="19px" fill="#485973" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">destinationeh</text>
+</g>
+<g stroke-linecap="round">
+<g transform="translate(645 308) rotate(0 83 0)">
+<path d="M0 0 C49.92 0, 99.84 0, 166 0 M0 0 C58.44 0, 116.89 0, 166 0" stroke="#145da9" stroke-width="3" fill="none">
+</path>
+</g>
+<g transform="translate(645 308) rotate(0 83 0)">
+<path d="M166 0 C161.91 1.91, 157.82 3.81, 152.41 6.34 L152.41 6.34 C152.41 1.88, 152.41 -2.59, 152.41 -6.34 L152.41 -6.34 C157.36 -4.03, 162.32 -1.72, 166 0" stroke="none" stroke-width="0" fill="#145da9" fill-rule="evenodd">
+</path>
+<path d="M166 0 C161.91 1.91, 157.82 3.81, 152.41 6.34 M152.41 6.34 C152.41 1.88, 152.41 -2.59, 152.41 -6.34 M152.41 -6.34 C157.36 -4.03, 162.32 -1.72, 166 0" stroke="#145da9" stroke-width="3" fill="none">
+</path>
+</g>
+</g>
+<mask>
+</mask>
+<g stroke-linecap="round" transform="translate(820 408) rotate(0 162.5 58)">
+<path d="M29 0 C96.59 -0.71, 162.45 -4.5, 296 0 C312.3 -0.65, 322.92 8.29, 325 29 C322.91 43.27, 322.39 61.44, 325 87 C322.79 105.91, 317.12 112.81, 296 116 C194.77 117.83, 100.25 116.73, 29 116 C11.33 119.12, -0.35 107.82, 0 87 C3.3 75.03, 0.83 53.9, 0 29 C-1.18 8.67, 7.03 -2.38, 29 0" stroke="none" stroke-width="0" fill="#f6f0ff">
+</path>
+<path d="M29 0 C119.5 -0.57, 208.03 0.59, 296 0 M29 0 C102.11 0.33, 174.48 0.56, 296 0 M296 0 C317.06 0.49, 323.67 9.58, 325 29 M296 0 C314.93 0.14, 323.7 11.18, 325 29 M325 29 C325.27 42.22, 323.54 59.17, 325 87 M325 29 C325.86 48.86, 324.54 69.11, 325 87 M325 87 C326.62 107.46, 316.87 115.76, 296 116 M325 87 C326.73 106.86, 317.13 115.69, 296 116 M296 116 C216.18 113.8, 137.82 113.63, 29 116 M296 116 C211.41 114.46, 127.97 114.42, 29 116 M29 116 C10.87 116.55, 1.19 106.88, 0 87 M29 116 C11.41 114.85, -0.8 108.03, 0 87 M0 87 C-0.42 70.13, 1.4 54.52, 0 29 M0 87 C-0.38 65.88, 0.26 45.1, 0 29 M0 29 C-0.14 10.61, 8.45 -0.15, 29 0 M0 29 C-1.89 10.76, 9.7 -0.44, 29 0" stroke="#6a37ae" stroke-width="2" fill="none">
+</path>
+</g>
+<g transform="translate(841 419) rotate(0 78 10)">
+<text x="0" y="14.3203125" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="16px" fill="#6a37ae" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">OPTIONAL | DIRECT</text>
+</g>
+<g transform="translate(841 443) rotate(0 122.5 17.5)">
+<text x="0" y="25.060546875" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="28px" fill="#172740" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Fabric Eventstream</text>
+</g>
+<g transform="translate(841 484) rotate(0 125.5 11.875)">
+<text x="0" y="17.00537109375" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="19px" fill="#485973" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Kafka/TLS | managed identity</text>
+</g>
+<g stroke-linecap="round">
+<g transform="translate(645 380) rotate(0 83 43.5)">
+<path d="M0 0 C27.59 0, 55.19 0, 99 0 M99 0 C99 30.21, 99 60.42, 99 87 M99 87 C117.31 87, 135.61 87, 166 87" stroke="#6a37ae" stroke-width="3.5" fill="none" stroke-dasharray="8 11">
+</path>
+</g>
+<g transform="translate(645 380) rotate(0 83 43.5)">
+<path d="M166 87 C162.21 88.77, 158.42 90.53, 152.41 93.34 L152.41 93.34 C152.41 88.94, 152.41 84.53, 152.41 80.66 L152.41 80.66 C156.12 82.39, 159.83 84.12, 166 87" stroke="none" stroke-width="0" fill="#6a37ae" fill-rule="evenodd">
+</path>
+<path d="M166 87 C162.21 88.77, 158.42 90.53, 152.41 93.34 M152.41 93.34 C152.41 88.94, 152.41 84.53, 152.41 80.66 M152.41 80.66 C156.12 82.39, 159.83 84.12, 166 87" stroke="#6a37ae" stroke-width="3.5" fill="none">
+</path>
+</g>
+</g>
+<mask>
+</mask>
+<g stroke-linecap="round">
+<g transform="translate(25 575) rotate(0 20 0)">
+<path d="M0 0 C12.57 0, 25.15 0, 40 0 M0 0 C10.65 0, 21.3 0, 40 0" stroke="#145da9" stroke-width="3" fill="none">
+</path>
+</g>
+</g>
+<mask>
+</mask>
+<g transform="translate(77 564) rotate(0 68.5 11.25)">
+<text x="0" y="16.1103515625" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="18px" fill="#485973" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Default data flow</text>
+</g>
+<g stroke-linecap="round">
+<g transform="translate(330 575) rotate(0 20 0)">
+<path d="M0 0 C15.42 0, 30.84 0, 40 0" stroke="#6a37ae" stroke-width="3.5" fill="none" stroke-dasharray="8 11">
+</path>
+</g>
+</g>
+<mask>
+</mask>
+<g transform="translate(382 564) rotate(0 98 11.25)">
+<text x="0" y="16.1103515625" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="18px" fill="#485973" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Optional direct data flow</text>
+</g>
+<g stroke-linecap="round">
+<g transform="translate(695 575) rotate(0 20 0)">
+<path d="M0 0 C10.27 0, 20.54 0, 40 0" stroke="#64748b" stroke-width="3.5" fill="none" stroke-dasharray="1.5 9">
+</path>
+</g>
+</g>
+<mask>
+</mask>
+<g transform="translate(747 564) rotate(0 96 11.25)">
+<text x="0" y="16.1103515625" font-family="Helvetica, sans-serif, Segoe UI Emoji" font-size="18px" fill="#485973" text-anchor="start" style="white-space: pre;" direction="ltr" dominant-baseline="alphabetic">Azure Arc management</text>
+</g>
+</svg>

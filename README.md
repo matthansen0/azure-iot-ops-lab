@@ -9,9 +9,11 @@ Deploy an Ubuntu VM from **Azure Cloud Shell** or a local Bash shell. The VM set
 
 ## 🖼️ Architecture Diagram
 
-![Lab architecture from the simulated device to Azure Event Hubs](media/diagram.png)
+![An OPC UA simulator feeds Azure IoT Operations on an Arc-enabled K3s VM. Event Hubs is the default destination; a separate managed-identity flow sends directly to Fabric Eventstream when enabled.](media/architecture.svg)
 
-The Ubuntu VM stands in for an on-premises host. The OPC UA simulator and Azure IoT Operations run on the VM's Arc-enabled K3s cluster. Azure Arc manages the cluster, and the IoT Operations data flow sends transformed simulator messages to Azure Event Hubs. The optional [Fabric add-on](#optional-send-the-same-data-directly-to-microsoft-fabric) sends the same transformed messages through a second flow.
+The solid route sends transformed simulator telemetry to Azure Event Hubs. The dashed route is the optional [Fabric add-on](#optional-send-the-same-data-directly-to-microsoft-fabric): a second flow sends the same telemetry directly to Fabric Eventstream without going through the lab's Event Hubs namespace.
+
+[Editable Excalidraw source](media/architecture.excalidraw). After editing the source, export it as a light-mode SVG with the background enabled and replace the preview above.
 
 ---
 
